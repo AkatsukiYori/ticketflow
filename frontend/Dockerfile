@@ -1,14 +1,15 @@
-FROM node:20
+FROM node:22
 
 WORKDIR /app
 
-COPY package.json pnpm-lock.yaml ./
+RUN npm install -g pnpm@11
 
-RUN npm install -g pnpm
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+
 RUN pnpm install --no-frozen-lockfile
 
 COPY . .
 
 EXPOSE 5173
 
-CMD ["pnpm", "dev", "--host"]
+CMD ["pnpm", "dev", "--host", "0.0.0.0"]
