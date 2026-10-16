@@ -1,6 +1,6 @@
 import express from "express";
 import path from "path";
-import { fileUrlToPath } from "url";
+import { fileURLToPath } from "url";
 
 const __filename = fileUrlToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
