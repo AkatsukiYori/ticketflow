@@ -1,14 +1,14 @@
-import express, { Request, Response } from "express";
-import path from "path";
+const express = require("express");
+const path = require("path");
 
 const app = express();
 const PORT = process.env.port || 8008;
 
 app.use("/ticketflow", express.static(path.join(__dirname, "dist")));
-app.get("/ticketflow/{*splat}", (req: Request, res: Response) => {
+app.get("/ticketflow/{*splat}", (req, res) => {
     res.sendFile(path.join(__dirname, "dist/index.html"));
 });
-app.get("/ticketflow", (req: Request, res: Response) => {
+app.get("/ticketflow", (req, res) => {
     res.redirect("/ticketflow/");
 });
 
