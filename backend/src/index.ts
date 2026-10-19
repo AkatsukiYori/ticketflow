@@ -1,5 +1,5 @@
 import dotenv from "dotenv";
-import Express, { Request, Response } from "express";
+import Express from "express";
 import router from "./routes/main";
 import routerPushNotification from "./routes/push.route";
 import cors from "cors";

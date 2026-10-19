@@ -690,7 +690,7 @@ export const UpdateStatusPointDAO = async (id: number, statusPoint: string) => {
     }
 }
 
-export const AssignProgrammerDAO = async (ticketNo: string, userId: number, programmer: string) => {
+export const AssignProgrammerDAO = async (ticketNo: string, userId: number, programmer: string, estimate: string) => {
     await prisma.$transaction(async (tx: any) => {
         const ticket = await tx.tickets.findFirst({
             where: {
@@ -702,7 +702,8 @@ export const AssignProgrammerDAO = async (ticketNo: string, userId: number, prog
             await tx.tickets.update({
                 where: { id: ticket.id },
                 data: {
-                    programmer: programmer
+                    programmer: programmer,
+                    estimate: estimate ? new Date(estimate) : null
                 }
             });
 

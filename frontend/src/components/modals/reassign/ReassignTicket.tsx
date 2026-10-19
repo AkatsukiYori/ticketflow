@@ -12,9 +12,10 @@ type Props = {
     data?: any;
     isReassign: boolean;
     userId: string;
+    userRole: string;
 }
 
-export default function ReassignModal({ open, onClose, data, isReassign, userId }: Props) {
+export default function ReassignModal({ open, onClose, data, isReassign, userId, userRole }: Props) {
     const { callApi } = useApi();
     const queryClient = useQueryClient();
 
@@ -25,8 +26,8 @@ export default function ReassignModal({ open, onClose, data, isReassign, userId 
     const [pointStatus, setPointStatus] = useState("");
     const [error, setError] = useState<{ pic?: string, priority?: any, estimate?: string, pointStatus?: string }>({});
     
+    const isIKBCategory = data?.fk_category_id.name.toLowerCase() === "ikb";
     const validate = () => {
-        const isIKBCategory = data?.fk_category_id.name.toLowerCase() === "ikb";
         const newError: {pic?: string, priority?: any, estimate?: string, pointStatus?: string} = {};
         if(!pic && isReassign) {
             newError.pic = "PIC cannot be empty.";
@@ -36,7 +37,7 @@ export default function ReassignModal({ open, onClose, data, isReassign, userId 
             newError.priority = "Priority cannot be empty.";
         }
 
-        if(!estimate) {
+        if(!estimate && isIKBCategory && userRole.toLowerCase() === "ikb") {
             newError.estimate = "Estimate cannot be empty.";
         }
 
@@ -181,25 +182,27 @@ export default function ReassignModal({ open, onClose, data, isReassign, userId 
                                 <span style={{ color: "red", fontSize: "12px", marginTop: "-4px" }}>{error.priority}</span>
                             )}
                         </div>
-                        <div>
-                            <label htmlFor="">Estimate <span style={{ color: "red" }}>*</span></label>
-                            <InputText
-                                type="date"
-                                name="estimate"
-                                id="estimate"
-                                placeholder="Estimate ticket"
-                                value={estimate}
-                                onChangeInput={(e) => {
-                                    setEstimate(e.target.value);
-                                    if(error.estimate) setError(prev => ({ ...prev, estimate: "" }));
-                                }}
-                                style={{ width: "100%", marginTop: "4px", borderColor: error.estimate ? "red" : "" }}
-                            />
-                            {error.estimate && (
-                                <span style={{ color: "red", fontSize: "12px", marginTop: "-4px" }}>{error.estimate}</span>
-                            )}
-                        </div>
-                        {(data?.fk_category_id.name === "IKB" || data?.fk_category_id.name === "ikb") && (
+                        {(isIKBCategory && userRole.toLowerCase() === "ikb") && (
+                            <div>
+                                <label htmlFor="">Estimate <span style={{ color: "red" }}>*</span></label>
+                                <InputText
+                                    type="date"
+                                    name="estimate"
+                                    id="estimate"
+                                    placeholder="Estimate ticket"
+                                    value={estimate}
+                                    onChangeInput={(e) => {
+                                        setEstimate(e.target.value);
+                                        if(error.estimate) setError(prev => ({ ...prev, estimate: "" }));
+                                    }}
+                                    style={{ width: "100%", marginTop: "4px", borderColor: error.estimate ? "red" : "" }}
+                                />
+                                {error.estimate && (
+                                    <span style={{ color: "red", fontSize: "12px", marginTop: "-4px" }}>{error.estimate}</span>
+                                )}
+                            </div>
+                        )}
+                        {isIKBCategory && (
                             <div>
                                 <label htmlFor="">Point Status <span style={{ color: "red" }}>*</span></label>
                                 <SelectOptions

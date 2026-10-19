@@ -18,14 +18,20 @@ export default function AssignProgrammerModal({ open, onClose, data, userId }: P
     const queryClient = useQueryClient();
 
     const [programmer, setProgrammer] = useState("");
+    const [estimate, setEstimate] = useState("");
+
     const [loading, setLoading] = useState(false);
-    const [error, setError] = useState<{ programmer?: string }>({});
+    const [error, setError] = useState<{ programmer?: string, estimate?: string }>({});
     
     const validate = () => {
-        const newError: {programmer?: string} = {};
+        const newError: {programmer?: string, estimate?: string} = {};
 
         if(!programmer) {
             newError.programmer = "Programmer name cannot be empty.";
+        }
+
+        if(!estimate) {
+            newError.estimate = "Estimate cannot be empty.";
         }
 
         setError(newError);
@@ -35,6 +41,7 @@ export default function AssignProgrammerModal({ open, onClose, data, userId }: P
     const handleClear = () => {
         setError({});
         setProgrammer("");
+        setEstimate("");
     }
 
     useEffect(() => {
@@ -72,6 +79,7 @@ export default function AssignProgrammerModal({ open, onClose, data, userId }: P
         const payload = {
             user_id: userId,
             programmer: programmer,
+            estimate: estimate,
         };
         handleSubmitMutation.mutate(payload);
     }
@@ -106,6 +114,24 @@ export default function AssignProgrammerModal({ open, onClose, data, userId }: P
                             />
                             {error.programmer && (
                                 <span style={{ color: "red", fontSize: "12px", marginTop: "-4px" }}>{error.programmer}</span>
+                            )}
+                        </div>
+                        <div>
+                            <label htmlFor="">Estimate <span style={{ color: "red" }}>*</span></label>
+                            <InputText
+                                type="date"
+                                name="estimate"
+                                id="estimate"
+                                placeholder="Estimate ticket"
+                                value={estimate}
+                                onChangeInput={(e) => {
+                                    setEstimate(e.target.value);
+                                    if(error.estimate) setError(prev => ({ ...prev, estimate: "" }));
+                                }}
+                                style={{ width: "100%", marginTop: "4px", borderColor: error.estimate ? "red" : "" }}
+                            />
+                            {error.estimate && (
+                                <span style={{ color: "red", fontSize: "12px", marginTop: "-4px" }}>{error.estimate}</span>
                             )}
                         </div>
                     </div>

@@ -121,17 +121,17 @@ export const ActionDropdown = ({ onAssign, onReject, onComplete, onRemove, onReo
                         </button>
                     )}
 
-                    {!isClosed && canRemove && (
-                        <button onClick={() => handleClick(onRemove)} style={{ color: 'red' }}>
-                            <Trash2 size={15} />
-                            Remove
-                        </button>
-                    )}
-
                     {isIKB && canEdit && (
                         <button onClick={() => handleClick(() => onEdit?.())}>
                             <Pencil size={15} />
                             Edit
+                        </button>
+                    )}
+
+                    {!isClosed && canRemove && (
+                        <button onClick={() => handleClick(onRemove)} style={{ color: 'red' }}>
+                            <Trash2 size={15} />
+                            Remove
                         </button>
                     )}
 

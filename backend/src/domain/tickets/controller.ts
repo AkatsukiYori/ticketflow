@@ -197,9 +197,9 @@ export const UpdateStatusPointController = async (req: Request, res: Response) =
 export const AssignProgrammerController = async (req: any, res: Response) => {
     try {
         const ticketNo = req.params.ticket_no;
-        const { user_id, programmer } = req.body;
+        const { user_id, programmer, estimate } = req.body;
 
-        const result = await TicketServices.AssignProgrammerServices(ticketNo, Number(user_id), programmer);
+        const result = await TicketServices.AssignProgrammerServices(ticketNo, Number(user_id), programmer, estimate);
 
         return res.status(201).json(result);
     } catch (error: any) {
