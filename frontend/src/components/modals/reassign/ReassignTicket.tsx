@@ -12,7 +12,7 @@ type Props = {
     data?: any;
     isReassign: boolean;
     userId: string;
-    userRole: string;
+    userRole?: string;
 }
 
 export default function ReassignModal({ open, onClose, data, isReassign, userId, userRole }: Props) {
@@ -37,7 +37,7 @@ export default function ReassignModal({ open, onClose, data, isReassign, userId,
             newError.priority = "Priority cannot be empty.";
         }
 
-        if(!estimate && isIKBCategory && userRole.toLowerCase() === "ikb") {
+        if(!estimate && isIKBCategory && userRole?.toLowerCase() === "ikb") {
             newError.estimate = "Estimate cannot be empty.";
         }
 
@@ -182,7 +182,7 @@ export default function ReassignModal({ open, onClose, data, isReassign, userId,
                                 <span style={{ color: "red", fontSize: "12px", marginTop: "-4px" }}>{error.priority}</span>
                             )}
                         </div>
-                        {(isIKBCategory && userRole.toLowerCase() === "ikb") && (
+                        {(!isIKBCategory && userRole?.toLowerCase() !== "ikb") && (
                             <div>
                                 <label htmlFor="">Estimate <span style={{ color: "red" }}>*</span></label>
                                 <InputText
