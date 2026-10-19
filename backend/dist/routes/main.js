@@ -13,6 +13,7 @@ const logs_1 = __importDefault(require("./logs"));
 const members_1 = __importDefault(require("./members"));
 const department_1 = __importDefault(require("./department"));
 const fileUpload_1 = __importDefault(require("./fileUpload"));
+const kpi_1 = __importDefault(require("./kpi"));
 const router = (0, express_1.Router)();
 router.use("/categories", categories_1.default);
 router.use("/users", users_1.default);
@@ -23,5 +24,6 @@ router.use("/logs", logs_1.default);
 router.use("/members", members_1.default);
 router.use("/department", department_1.default);
 router.use("/upload", fileUpload_1.default);
+router.use("/kpi", kpi_1.default);
 exports.default = router;
 //# sourceMappingURL=main.js.map

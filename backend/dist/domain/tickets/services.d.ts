@@ -43,6 +43,7 @@ export declare const getTicketById: (id: number) => Promise<({
     no_wa: string | null;
     ikb_status_point: string | null;
     expired_at: Date | null;
+    programmer: string | null;
     assign_to: number | null;
     department_id: number | null;
     member_id: number | null;
@@ -91,6 +92,7 @@ export declare const GetAllTicketServices: (filter: any) => Promise<({
     no_wa: string | null;
     ikb_status_point: string | null;
     expired_at: Date | null;
+    programmer: string | null;
     assign_to: number | null;
     department_id: number | null;
     member_id: number | null;
@@ -132,6 +134,7 @@ export declare const GetAllIKBTicketServices: () => Promise<({
     no_wa: string | null;
     ikb_status_point: string | null;
     expired_at: Date | null;
+    programmer: string | null;
     assign_to: number | null;
     department_id: number | null;
     member_id: number | null;
@@ -203,6 +206,7 @@ export declare const FilterTicketServices: (filterData: any) => Promise<({
     no_wa: string | null;
     ikb_status_point: string | null;
     expired_at: Date | null;
+    programmer: string | null;
     assign_to: number | null;
     department_id: number | null;
     member_id: number | null;
@@ -247,6 +251,7 @@ export declare const GetAllTicketLogs: () => Promise<({
     no_wa: string | null;
     ikb_status_point: string | null;
     expired_at: Date | null;
+    programmer: string | null;
     assign_to: number | null;
     department_id: number | null;
     member_id: number | null;
