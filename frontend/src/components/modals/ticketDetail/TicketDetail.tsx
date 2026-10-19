@@ -36,8 +36,6 @@ export default function TicketDetailModal({ open, data, onClose }: Props) {
         enabled: !!data?.ticket_no
     });
 
-    console.log(feedbackData);
-
     return (
         <div className={`${Styles['modal-overlay']} ${open ? Styles['modal-overlay-show'] : "hide"}`}>
             <div className={`${Styles['modal-popup']} ${open ? Styles['modal-popup-show'] : "hide"}`}>
@@ -228,7 +226,7 @@ export default function TicketDetailModal({ open, data, onClose }: Props) {
                                             <div>
                                                 {item.user_id ? (
                                                     <p style={{margin: 0 }}>
-                                                        {item.fk_admin_id?.username} <span>{new Date(item.created_at).toLocaleString("id-ID", {
+                                                        <span style={{ fontWeight: "bold" }}>{item.fk_admin_id?.username.toUpperCase()}</span> <span>{new Date(item.created_at).toLocaleString("id-ID", {
                                                             day: "2-digit",
                                                             month: "long",
                                                             year: "numeric",
@@ -239,7 +237,7 @@ export default function TicketDetailModal({ open, data, onClose }: Props) {
                                                     </p>
                                                 ) : (
                                                     <p style={{margin: 0 }}>
-                                                        {data?.fk_member?.username} <span>{new Date(item.created_at).toLocaleString("id-ID", {
+                                                        <span style={{ fontWeight: "bold" }}>{data?.fk_member?.username.toUpperCase()}</span> <span>{new Date(item.created_at).toLocaleString("id-ID", {
                                                             day: "2-digit",
                                                             month: "long",
                                                             year: "numeric",
