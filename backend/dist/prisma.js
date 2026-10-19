@@ -25,7 +25,7 @@ function requiredEnv(name) {
     return value;
 }
 const adapter = new adapter_mariadb_1.PrismaMariaDb({
-    host: process.env.DB_HOST || "127.0.0.1",
+    host: requiredEnv("DB_HOST"),
     port: Number(process.env.DB_PORT || 3306),
     user: requiredEnv("DB_USER"),
     password: requiredEnv("DB_PASSWORD"),
@@ -33,6 +33,7 @@ const adapter = new adapter_mariadb_1.PrismaMariaDb({
     connectionLimit: 10,
     acquireTimeout: 10000,
     connectTimeout: 5000,
+    allowPublicKeyRetrieval: true,
 });
 const prisma = new client_1.PrismaClient({ adapter });
 exports.default = prisma;

@@ -200,8 +200,8 @@ const UpdateStatusPointServices = async (id, statusPoint) => {
     }
 };
 exports.UpdateStatusPointServices = UpdateStatusPointServices;
-const AssignProgrammerServices = async (ticketNo, userId, programmer) => {
-    await TicketDAO.AssignProgrammerDAO(ticketNo, userId, programmer);
+const AssignProgrammerServices = async (ticketNo, userId, programmer, estimate) => {
+    await TicketDAO.AssignProgrammerDAO(ticketNo, userId, programmer, estimate);
     return ({ message: "Programmer Successful Assigned." });
 };
 exports.AssignProgrammerServices = AssignProgrammerServices;
