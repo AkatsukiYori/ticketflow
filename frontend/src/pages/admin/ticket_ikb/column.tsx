@@ -27,6 +27,7 @@ type Ticket = {
     modul: string;
     sub_modul: string;
     programmer: string;
+    estimate: Date;
 }
 
 const columnHelper = createColumnHelper<Ticket>();
@@ -133,6 +134,25 @@ export const columns = (
     columnHelper.accessor("sub_modul", {
         header: "Sub Modul",
         size: 100
+    }),
+    columnHelper.accessor((row) => row.estimate ? new Date(row.estimate) : null, {
+        id: "estimate",
+        header: "Estimate",
+        sortingFn: "datetime",
+        cell: ({ getValue }) => {
+            const estimate = getValue<Date | null>();
+
+            if(!estimate || isNaN(estimate.getTime())) {
+                return "-";
+            }
+
+            return estimate.toLocaleString("en-US", {
+                day: "2-digit",
+                month: "long",
+                year: "numeric",
+                timeZone: "Asia/Jakarta"
+            });
+        }
     }),
     columnHelper.accessor("problem", {
         header: "Problem",
