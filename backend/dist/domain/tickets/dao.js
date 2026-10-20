@@ -485,12 +485,7 @@ const TicketFeedbackDAO = async (ticketNo, reason, role, make_doc, userId) => {
                     }
                 });
                 const payload = {};
-                if (role === "admin") {
-                    payload.status = "completed";
-                }
-                else {
-                    payload.status = "on_progress";
-                }
+                payload.status = "completed";
                 await tx.tickets.update({
                     where: {
                         id: ticket.id
