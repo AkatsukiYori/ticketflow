@@ -17,12 +17,12 @@ type Props = {
     registerTickets?: Ticket[];
     kpiId: number;
     onClose: () => void;
-    onUnregister: (kpi_id: number) => void;
+    onUnregister: (tickets: number[]) => void;
     onRegister: (tickets: number[]) => void;
     onSearch: (ticketTitle: string) => void;
 }
 
-export default function KpiDetailModal({ open, unregisterTickets = [], registerTickets = [], onClose, onRegister, onUnregister, kpiId, onSearch } : Props) {
+export default function KpiDetailModal({ open, unregisterTickets = [], registerTickets = [], onClose, onRegister, onUnregister, onSearch } : Props) {
     const truncateText = (text: string, maxLength: number) => {
         return text.length > maxLength ? text.slice(0, maxLength) + "..." : text;
     }
@@ -183,7 +183,7 @@ export default function KpiDetailModal({ open, unregisterTickets = [], registerT
                                         })
                                     }}
                                     onClick={() => {
-                                        onUnregister(kpiId);
+                                        onUnregister(selectedTicketsUnregister);
                                         setSelectedTicketsUnregister([]);
                                     }}
                                     isDisabled={selectedTicketsUnregister.length > 0 ? false : true}

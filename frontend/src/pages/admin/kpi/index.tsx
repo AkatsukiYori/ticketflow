@@ -21,6 +21,11 @@ type RegisterPayload = {
     userId: number;
 }
 
+type UnregisterPayload = {
+    tickets: number[];
+    kpiId: number;
+}
+
 export default function KPI() {
     const { callApi } = useApi();
     const queryClient = useQueryClient();
@@ -38,21 +43,6 @@ export default function KPI() {
     const [deleteID, setDeletedID] = useState<number | null>(null);
 
     const [debouncedSearch, setDebouncedSearch] = useState("");
-
-    const months = [
-        "Januari",
-        "Februari",
-        "Maret",
-        "April",
-        "Mei",
-        "Juni",
-        "Juli",
-        "Agustus",
-        "September",
-        "Oktober",
-        "November",
-        "Desember",
-    ];
 
     const fetchKPI = useCallback(async () => {
         try {
@@ -152,8 +142,8 @@ export default function KPI() {
     });
 
     const handleUnregisterMutation = useMutation({
-        mutationFn: async (kpi_id: any) => {
-            return await callApi("put", `/kpi/unregister-ticket/${kpi_id}`);
+        mutationFn: async ({ tickets, kpiId }: UnregisterPayload) => {
+            return await callApi("put", `/kpi/unregister-ticket/${kpiId}`, {tickets});
         },
         onSuccess: (res) => {
             Notifications({
@@ -215,8 +205,13 @@ export default function KPI() {
         });
     }
 
-    function handleUnregister(kpi_id: any) {
-        handleUnregisterMutation.mutate(kpi_id);
+    function handleUnregister(tickets: number[]) {
+        if(!selectedID) return;
+
+        handleUnregisterMutation.mutate({
+            tickets,
+            kpiId: selectedID
+        });
     }
 
     function handleTicketSearch(ticketTitle: string) {
@@ -337,25 +332,6 @@ export default function KPI() {
     }
 
     // EXPORT EXCEL
-    const ticketsByMonth = months.map((month, monthIndex) => {
-        const tickets: any[] = [];
-
-        (data ?? []).forEach((kpi: any) => {
-            (kpi.kpi_detail ?? []).forEach((detail: any) => {
-                const date = new Date(detail.created_at);
-
-                if (date.getMonth() === monthIndex) {
-                    tickets.push(detail);
-                }
-            });
-        });
-
-        return {
-            month,
-            tickets
-        };
-    });
-
     const exportKPI = async () : Promise<void> => {
         const workbook = new ExcelJS.Workbook();
         const masterSheet = workbook.addWorksheet("KPI POINTS");
@@ -469,231 +445,139 @@ export default function KPI() {
         // END: KPI POINTS SHEET
 
         // START: USER SHEET
-        let currentRow = 14;
         (users ?? []).forEach((user: any) => {
-            const worksheet =  workbook.addWorksheet(user.username);
-
-            worksheet.columns = [
-                { key: "no", width: 6 },
-                { key: "key_performance_indicators", width: 50 },
-                { key: "realisasi_per_tahun", width: 30 },
-                { key: "score", width: 30 },
-                { key: "total_score", width: 15 },
-                { key: "realisasi_januari", width: 15 },
-                { key: "realisasi_februari", width: 15 },
-                { key: "realisasi_maret", width: 15 },
-                { key: "realisasi_april", width: 15 },
-                { key: "realisasi_mei", width: 15 },
-                { key: "realisasi_juni", width: 15 },
-                { key: "realisasi_juli", width: 15 },
-                { key: "realisasi_agustus", width: 15 },
-                { key: "realisasi_september", width: 15 },
-                { key: "realisasi_oktober", width: 15 },
-                { key: "realisasi_november", width: 15 },
-                { key: "realisasi_desember", width: 15 }
-            ];
-
-            // START: ROW REALIZATION
-            worksheet.mergeCells("A1:Q1");
-
-            const titleCell = worksheet.getCell("A1");
-            titleCell.value = `KPI - ${user.username}`;
-            titleCell.font = {
-                size: 16,
-                bold: true,
-                color: {
-                    argb: "FFFFFFFF"
-                }
-            };
-            titleCell.fill = {
-                type: "pattern",
-                pattern: "solid",
-                fgColor: {
-                    argb: "FF1B499D"
-                }
-            };
-            titleCell.alignment = {
-                horizontal: "center",
-                vertical: "middle"
-            };
-
-            worksheet.getRow(1).height = 30;
-
-            const headerRow = worksheet.getRow(3);
-            headerRow.values = [
-                "No",
-                "Key Performance Indicators",
-                "Realisasi Per Tahun",
-                "Score",
-                "Total Score",
-                "Realisasi Januari",
-                "Realisasi Februari",
-                "Realisasi Maret",
-                "Realisasi April",
-                "Realisasi Mei",
-                "Realisasi Juni",
-                "Realisasi Juli",
-                "Realisasi Agustus",
-                "Realisasi September",
-                "Realisasi Oktober",
-                "Realisasi November",
-                "Realisasi Desember"
-            ];
-            headerRow.eachCell((cell) => {
-                cell.font = {
-                    bold: true
-                },
-                cell.alignment = {
+            const getUser = user.username;
+            if(getUser.toLowerCase() !== "ikb") {
+                const worksheet =  workbook.addWorksheet(getUser.toUpperCase());
+    
+                worksheet.columns = [
+                    { key: "no", width: 6 },
+                    { key: "key_performance_indicators", width: 50 },
+                    { key: "realisasi_per_tahun", width: 30 },
+                    { key: "score", width: 30 },
+                    { key: "total_score", width: 15 },
+                    { key: "realisasi_januari", width: 15 },
+                    { key: "realisasi_februari", width: 15 },
+                    { key: "realisasi_maret", width: 15 },
+                    { key: "realisasi_april", width: 15 },
+                    { key: "realisasi_mei", width: 15 },
+                    { key: "realisasi_juni", width: 15 },
+                    { key: "realisasi_juli", width: 15 },
+                    { key: "realisasi_agustus", width: 15 },
+                    { key: "realisasi_september", width: 15 },
+                    { key: "realisasi_oktober", width: 15 },
+                    { key: "realisasi_november", width: 15 },
+                    { key: "realisasi_desember", width: 15 }
+                ];
+    
+                // START: ROW REALIZATION
+                worksheet.mergeCells("A1:Q1");
+    
+                const titleCell = worksheet.getCell("A1");
+                titleCell.value = `KPI - ${getUser.toUpperCase()}`;
+                titleCell.font = {
+                    size: 16,
+                    bold: true,
+                    color: {
+                        argb: "FFFFFFFF"
+                    }
+                };
+                titleCell.fill = {
+                    type: "pattern",
+                    pattern: "solid",
+                    fgColor: {
+                        argb: "FF1B499D"
+                    }
+                };
+                titleCell.alignment = {
                     horizontal: "center",
-                    vertical: "middle",
-                    wrapText: true
-                },
-                cell.border = {
-                    top: { style: "thin" },
-                    left: { style: "thin" },
-                    bottom: { style: "thin" },
-                    right: { style: "thin" }
-                }
-            });
-
-            (data ?? []).forEach((kpi: any, index: number) => {
-                const row = worksheet.addRow({
-                    no: index + 1,
-                    key_performance_indicators: kpi.name,
-                });
-
-                row.eachCell((cell, colNumber) => {
-                    cell.border = {
-                        top: { style: 'thin' },
-                        left: { style: 'thin' },
-                        bottom: { style: 'thin' },
-                        right: { style: 'thin' }
+                    vertical: "middle"
+                };
+    
+                worksheet.getRow(1).height = 30;
+    
+                const headerRow = worksheet.getRow(3);
+                headerRow.values = [
+                    "No",
+                    "Key Performance Indicators",
+                    "Realisasi Per Tahun",
+                    "Score",
+                    "Total Score",
+                    "Realisasi Januari",
+                    "Realisasi Februari",
+                    "Realisasi Maret",
+                    "Realisasi April",
+                    "Realisasi Mei",
+                    "Realisasi Juni",
+                    "Realisasi Juli",
+                    "Realisasi Agustus",
+                    "Realisasi September",
+                    "Realisasi Oktober",
+                    "Realisasi November",
+                    "Realisasi Desember"
+                ];
+                headerRow.eachCell((cell) => {
+                    cell.font = {
+                        bold: true
                     },
                     cell.alignment = {
+                        horizontal: "center",
                         vertical: "middle",
-                        horizontal: [1, 4, 5, 6, 8].includes(colNumber)
-                            ? "center"
-                            : "left",
                         wrapText: true
-                    };
-                });
-            });
-            // END: ROW REALIZATION
-
-            // START: DETAIL TICKET
-            worksheet.mergeCells("A12:D12");
-
-            const titleDetailTicket = worksheet.getCell("A12");
-            titleDetailTicket.value = "Detail Ticket";
-            titleDetailTicket.font = {
-                size: 16,
-                bold: true,
-                color: {
-                    argb: "FFFFFFFF"
-                }
-            };
-            titleDetailTicket.fill = {
-                type: "pattern",
-                pattern: "solid",
-                fgColor: {
-                    argb: "FF1B499D"
-                }
-            };
-            titleDetailTicket.alignment = {
-                horizontal: "center",
-                vertical: "middle"
-            };
-
-            worksheet.getRow(12).height = 30;
-
-            const detailTicketHeaderRow = worksheet.getRow(13);
-            detailTicketHeaderRow.values = [
-                "No",
-                "Periode",
-                "Kode Ticket",
-                "Judul Ticket"
-            ];
-            detailTicketHeaderRow.height = 20;
-            detailTicketHeaderRow.eachCell((cell) => {
-                cell.font = {
-                    bold: true
-                },
-                cell.alignment = {
-                    horizontal: "center",
-                    vertical: "middle",
-                    wrapText: true
-                },
-                cell.border = {
-                    top: { style: "thin" },
-                    left: { style: "thin" },
-                    bottom: { style: "thin" },
-                    right: { style: "thin" }
-                }
-            });
-
-            (ticketsByMonth ?? []).forEach((group, index) => {
-                const startRow = currentRow;
-
-                if(group.tickets.length === 0) {
-                    const row = worksheet.getRow(currentRow);
-
-                    row.getCell(1).value = index + 1;
-                    row.getCell(2).value = group.month;
-                    row.getCell(3).value = "-";
-                    row.getCell(4).value = "-";
-
-                    currentRow++;
-                } else {
-                    (group.tickets ?? []).forEach((detail: any) => {
-                        const row = worksheet.getRow(currentRow);
-
-                        row.getCell(3).value = detail.fk_ticket_id.ticket_no;
-                        row.getCell(4).value = detail.fk_ticket_id.ticket_title;
-
-                        currentRow++;
-                    })
-
-                    const endRow = currentRow - 1;
-
-                    if(startRow < endRow) {
-                        worksheet.mergeCells(
-                            `A${startRow}:A${endRow}`
-                        );
-
-                        worksheet.mergeCells(
-                            `B${startRow}:B${endRow}`
-                        );
-                    }
-
-                    worksheet.getCell(`A${startRow}`).value = index + 1;
-                    worksheet.getCell(`B${startRow}`).value = group.month;
-                }
-            });
-
-            
-            for (let rowNumber = 14; rowNumber < currentRow; rowNumber++) {
-                const row = worksheet.getRow(rowNumber);
-                row.height = 30;
-
-                row.eachCell({ includeEmpty: true }, (cell, colNumber) => {
-                    const isEmpty = cell.value == null || cell.value === "-";
-
+                    },
                     cell.border = {
                         top: { style: "thin" },
                         left: { style: "thin" },
                         bottom: { style: "thin" },
                         right: { style: "thin" }
-                    };
-                    cell.alignment = {
-                        vertical: "middle",
-                        horizontal: [1, 2].includes(colNumber) || isEmpty
-                            ? "center"
-                            : "left",
-                        wrapText: true
-                    };
+                    }
+                });
+    
+                (data ?? []).forEach((kpi: any, index: number) => {
+                    const getRealization = (month: number) => {
+                        return Number(
+                            kpi.kpi_realization.find(
+                                (item: any) => item.month === month && item.year === new Date().getFullYear()
+                            )?.realization ?? 0
+                        );
+                    }
+
+                    const row = worksheet.addRow({
+                        no: index + 1,
+                        key_performance_indicators: kpi.name,
+                        realisasi_per_tahun: 0,
+                        score: 0,
+                        total_score: 0,
+                        realisasi_januari: getRealization(1),
+                        realisasi_februari: getRealization(2),
+                        realisasi_maret: getRealization(3),
+                        realisasi_april: getRealization(4),
+                        realisasi_mei: getRealization(5),
+                        realisasi_juni: getRealization(6),
+                        realisasi_juli: getRealization(7),
+                        realisasi_agustus: getRealization(8),
+                        realisasi_september: getRealization(9),
+                        realisasi_oktober: getRealization(10),
+                        realisasi_november: getRealization(11),
+                        realisasi_desember: getRealization(12),
+                    });
+    
+                    row.eachCell((cell) => {
+                        cell.border = {
+                            top: { style: 'thin' },
+                            left: { style: 'thin' },
+                            bottom: { style: 'thin' },
+                            right: { style: 'thin' }
+                        },
+                        cell.alignment = {
+                            vertical: "middle",
+                            horizontal: "center",
+                            wrapText: true
+                        };
+                    });
                 });
             }
-            // END: DETAIL TICKET
+            // END: ROW REALIZATION
         });
         // END: USER SHEET
 

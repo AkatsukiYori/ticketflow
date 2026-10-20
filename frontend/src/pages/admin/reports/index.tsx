@@ -91,21 +91,23 @@ export default function Report() {
 
             const userStateMap: Record<string, any> = {};
             formattedUser.forEach((user: any) => {
-                userStateMap[user.user_id] = {
-                    username: user.username,
-                    total: 0,
-                    closed: 0,
-                    on_progress: 0,
-                    reject: 0,
-                    rate_sum: 0,
-                    rate_count: 0,
-                    avg_rate: 0,
-                    score_1: 0,
-                    score_2: 0,
-                    score_3: 0,
-                    score_4: 0,
-                    score_5: 0
-                };
+                if(user.username.toLowerCase() !== "ikb" && user.username.toLowerCase() !== "ga") {
+                    userStateMap[user.user_id] = {
+                        username: user.username,
+                        total: 0,
+                        closed: 0,
+                        on_progress: 0,
+                        reject: 0,
+                        rate_sum: 0,
+                        rate_count: 0,
+                        avg_rate: 0,
+                        score_1: 0,
+                        score_2: 0,
+                        score_3: 0,
+                        score_4: 0,
+                        score_5: 0
+                    };
+                }
             });
 
             resCategory.forEach((category: any) => {

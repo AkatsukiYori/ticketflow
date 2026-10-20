@@ -21,8 +21,8 @@ export const RegisterTicketServices = async (tickets: number[], kpi: number, use
     return ({ message: "Ticket successful registered." });
 }
 
-export const UnregisterTicketServices = async (kpi_id: number) => {
-    await DAO.UnregisterTicketDAO(kpi_id);
+export const UnregisterTicketServices = async (tickets: number[], kpi: number) => {
+    await DAO.UnregisterTicketDAO(tickets, kpi);
     return ({ message: "Ticket successful unregistered." });
 }
 

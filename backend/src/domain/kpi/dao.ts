@@ -1,6 +1,7 @@
 import prisma from "../../prisma"
 import * as KpiDTO from "../../dtos/kpi/kpi_dto";
 import { Prisma } from "@prisma/client";
+import { truncateByDomain } from "recharts/types/util/ChartUtils";
 
 export const GetAllKpiDAO = async () => {
     const data = await prisma.kpi.findMany({
@@ -30,6 +31,17 @@ export const GetAllKpiDAO = async () => {
                             ticket_title: true
                         }
                     }
+                }
+            },
+            kpi_realization: {
+                where: {
+                    year: new Date().getFullYear()
+                },
+                select: {
+                    kpi_id: true,
+                    year: true,
+                    month: true,
+                    realization: true
                 }
             }
         },
@@ -125,6 +137,36 @@ export const CheckTicketHasKpiDAO = async (kpiID: number, ticketTitle: string) =
 export const RegisterTicketDAO = async (tickets: number[], kpi: number, user: number) => {
     await prisma.$transaction(async (tx) => {
         for (const ticketId of tickets) {
+            const existingDetail = await tx.detailKpi.findUnique({
+                where: {
+                    ticket_id: ticketId
+                },
+                select: {
+                    kpi_id: true,
+                    deleted_at: true
+                }
+            });
+
+            if(existingDetail && existingDetail.kpi_id === kpi && existingDetail.deleted_at === null) {
+                continue;
+            }
+
+            const getTicket = await tx.tickets.findUnique({
+                where: {
+                    id: ticketId
+                },
+                select: {
+                    closed_at: true,
+                }
+            });
+
+            if(!getTicket?.closed_at) {
+                throw new Error("Ticket was not closed yet.");
+            }
+
+            const year = getTicket.closed_at.getFullYear();
+            const month = getTicket.closed_at.getMonth() + 1;
+
             await tx.detailKpi.upsert({
                 where: {
                     ticket_id: ticketId
@@ -144,38 +186,83 @@ export const RegisterTicketDAO = async (tickets: number[], kpi: number, user: nu
                 }
             });
 
-            // await tx.realizationKpi.create({
-            //     data: {
-            //         kpi_id: kpi,
-            //         year: new Date().getFullYear(),
-            //         month: new Date().getMonth() + 1,
-            //         deleted_at: null
-            //     }
-            // });
+            await tx.realizationKpi.upsert({
+                where: {
+                    kpi_id_year_month: {
+                        kpi_id: kpi,
+                        month: month,
+                        year: year
+                    }
+                },
+                update: {
+                    realization: {
+                        increment: 1
+                    },
+                    deleted_at: null
+                },
+                create: {
+                    kpi_id: kpi,
+                    year: year,
+                    month: month,
+                    realization: 1,
+                    deleted_at: null
+                }
+            })
         }
     });
-
 }
 
-export const UnregisterTicketDAO = async (kpi_id: number) => {
+export const UnregisterTicketDAO = async (tickets: number[], kpi: number) => {
     await prisma.$transaction(async (tx) => {
-        await tx.realizationKpi.updateMany({
-            where: {
-                kpi_id: kpi_id
-            },
-            data: {
-                deleted_at: new Date()
-            }
-        });
+        for(const ticketId of tickets) {
+            const ticket = await tx.tickets.findUnique({
+                where: {
+                    id: ticketId
+                },
+                select: {
+                    closed_at: true
+                }
+            });
 
-        await prisma.detailKpi.updateMany({
-            where: {
-                kpi_id: kpi_id
-            },
-            data: {
-                deleted_at: new Date()
+            const detail = await tx.detailKpi.findFirst({
+                where: {
+                    ticket_id: ticketId,
+                    kpi_id: kpi
+                }
+            });
+
+            if(!detail) continue;
+
+            if(!ticket?.closed_at) {
+                throw new Error(`Ticket was not closed yet.`);
             }
-        });
+
+            const year = ticket.closed_at.getFullYear();
+            const month = ticket.closed_at.getMonth() + 1;
+
+            await tx.detailKpi.updateMany({
+                where: {
+                    ticket_id: ticketId,
+                    kpi_id: kpi
+                },
+                data: {
+                    deleted_at: new Date()
+                }
+            });
+
+            await tx.realizationKpi.updateMany({
+                where: {
+                    kpi_id: kpi,
+                    year: year,
+                    month: month
+                },
+                data: {
+                    realization: {
+                        decrement: 1
+                    }
+                }
+            });
+        }
     });
 }
 

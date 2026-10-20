@@ -261,6 +261,7 @@ model RealizationKpi {
   fk_kpi_id       kpi           @relation(fields: [kpi_id], references: [id])
 
   @@index([kpi_id], map: "kpi_realization_kpi_id_fkey")
+  @@unique([kpi_id, year, month])
 
   @@map("kpi_realization")
 }
