@@ -95,6 +95,7 @@ export default function KPI() {
         staleTime: 0,
     });
 
+    console.log(data);
     const { data: user } = useQuery({
         queryKey: ["user"],
         queryFn: fetchUser,
@@ -534,18 +535,33 @@ export default function KPI() {
                 });
     
                 (data ?? []).forEach((kpi: any, index: number) => {
+                    const userDetails = (kpi.kpi_detail ?? []).filter(
+                        (detail: any) => detail.fk_user_id?.id === user.id
+                    );
+
                     const getRealization = (month: number) => {
-                        return Number(
-                            kpi.kpi_realization.find(
-                                (item: any) => item.month === month && item.year === new Date().getFullYear()
-                            )?.realization ?? 0
-                        );
-                    }
+                        return userDetails.filter((detail: any) => {
+                            const closedAt = detail.fk_ticket_id?.closed_at;
+
+                            if(!closedAt) return false;
+
+                            const date = new Date(closedAt);
+
+                            return (
+                                date.getFullYear() === new Date().getFullYear() && date.getMonth() + 1 === month
+                            );
+                        }).length;
+                    };
+
+                    const realizationPerYear = Array.from(
+                        { length: 12 },
+                        (_, i) => getRealization(i + 1)
+                    ).reduce((total, value) => total+ value, 0);
 
                     const row = worksheet.addRow({
                         no: index + 1,
                         key_performance_indicators: kpi.name,
-                        realisasi_per_tahun: 0,
+                        realisasi_per_tahun: realizationPerYear,
                         score: 0,
                         total_score: 0,
                         realisasi_januari: getRealization(1),

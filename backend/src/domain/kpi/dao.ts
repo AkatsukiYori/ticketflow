@@ -26,8 +26,16 @@ export const GetAllKpiDAO = async () => {
                     created_at: true,
                     fk_ticket_id: {
                         select: {
+                            id: true,
                             ticket_no: true,
-                            ticket_title: true
+                            ticket_title: true,
+                            closed_at: true
+                        }
+                    },
+                    fk_user_id: {
+                        select: {
+                            id: true,
+                            username: true
                         }
                     }
                 }
