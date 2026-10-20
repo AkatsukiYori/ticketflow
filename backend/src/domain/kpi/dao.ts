@@ -1,7 +1,6 @@
 import prisma from "../../prisma"
 import * as KpiDTO from "../../dtos/kpi/kpi_dto";
 import { Prisma } from "@prisma/client";
-import { truncateByDomain } from "recharts/types/util/ChartUtils";
 
 export const GetAllKpiDAO = async () => {
     const data = await prisma.kpi.findMany({
