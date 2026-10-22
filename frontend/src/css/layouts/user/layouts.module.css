@@ -53,6 +53,21 @@
     display: inline;
 }
 
+/* Start Footer */
+.footer {
+    flex: 0.1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-top: 1px solid #f1f1f1;
+    background-color: white;
+    color: #1b1b1b;
+
+    padding: 8px 0;
+}
+/* End Footer */
+
 @media (max-width: 767px) {
     .btn-icon {
         display: inline;
