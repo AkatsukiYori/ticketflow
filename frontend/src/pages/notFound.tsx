@@ -30,11 +30,6 @@ export default function NotFound() {
                     </button>
                 </div>
             </div>
-            <div className={Styles['footer']}>
-                <p>
-                    Ticketflow - Sistem HelpDesk Internal
-                </p>
-            </div>
         </section>
     );
 }
