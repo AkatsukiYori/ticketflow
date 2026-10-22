@@ -10,6 +10,7 @@ import ProtectedRouter from "./ProtectedRouter";
 import Members from "../pages/admin/members/index";
 import TicketIKB from "../pages/admin/ticket_ikb/index";
 import KPI from "../pages/admin/kpi";
+import NotFound from "../pages/notFound";
 
 export default function AdminRouter() {
     const routes = useRoutes([
@@ -31,6 +32,9 @@ export default function AdminRouter() {
                 { path: "report", element: <Report /> },
                 { path: "logs", element: <Logs /> },
                 { path: "kpi", element: <KPI /> },
+
+                // IF ROUTE NOT FOUND
+                { path: "*", element: <NotFound /> },
             ],
         },
     ]);

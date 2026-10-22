@@ -383,10 +383,10 @@ export default function Report() {
             "Note",
             "Report Date",
             "Estimate",
-            "Closed At",
-            "Reopened At",
-            "Rejected At",
-            "Deleted At",
+            "Closed Date",
+            "Reopened Date",
+            "Rejected Date",
+            "Deleted Date",
         ];
 
         worksheet.eachRow((row, _rowNumber) => {

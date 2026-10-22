@@ -17,8 +17,9 @@ export default function Header() {
                     <p style={{ margin: 0, fontSize: 15 }}>Sistem HelpDesk Internal</p>
                 </div>
             </section>
-            <section>
+            <section className={Styles['section-right']}>
                 <Buttons label="Beranda" func="home" btnTitle="Beranda" onClick={() => navigate("/")} />
+                <Buttons label="Login" btnTitle="Login" onClick={() => navigate("/admin-login")} />
             </section>
         </header>
     );

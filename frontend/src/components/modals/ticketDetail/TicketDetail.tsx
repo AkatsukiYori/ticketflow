@@ -86,19 +86,17 @@ export default function TicketDetailModal({ open, data, onClose }: Props) {
                                             timeZone: "Asia/Jakarta"
                                         }).replaceAll(/\./g, ":") : "-"}</td>
                                     </tr>
-                                    {data?.closed_at && (
-                                        <tr>
-                                            <td>Closed At</td>
-                                            <td>{new Date(data?.closed_at).toLocaleDateString("en-US", {
-                                                day: "2-digit",
-                                                month: "long",
-                                                year: "numeric",
-                                                hour: "2-digit",
-                                                minute: "2-digit",
-                                                timeZone: "Asia/Jakarta"
-                                            }).replaceAll(/\./g, ":")}</td>
-                                        </tr>
-                                    )}
+                                    <tr>
+                                        <td>Closed Date</td>
+                                        <td>{data?.closed_at ? new Date(data?.closed_at).toLocaleDateString("en-US", {
+                                            day: "2-digit",
+                                            month: "long",
+                                            year: "numeric",
+                                            hour: "2-digit",
+                                            minute: "2-digit",
+                                            timeZone: "Asia/Jakarta"
+                                        }).replaceAll(/\./g, ":") : "-"}</td>
+                                    </tr>
                                     {data?.status === "reject" && (
                                         <tr>
                                             <td>Reject Reason</td>

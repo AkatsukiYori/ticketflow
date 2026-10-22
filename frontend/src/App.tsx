@@ -5,11 +5,18 @@ import { SnackbarProvider } from "notistack";
 
 export default function App() {
   return (
-    <SnackbarProvider maxSnack={3} autoHideDuration={3000} anchorOrigin={{ vertical: "bottom", horizontal: "right" }}>
+    <SnackbarProvider
+      maxSnack={3}
+      autoHideDuration={3000}
+      anchorOrigin={{
+        vertical: "bottom",
+        horizontal: "right"
+      }}
+    >
       <BrowserRouter basename="/ticketflow/">
         <Routes>
-          <Route path="/*" element={<UserRouter />} />
           <Route path="/admin/*" element={<AdminRouter />} />
+          <Route path="/*" element={<UserRouter />} />
         </Routes>
       </BrowserRouter>
     </SnackbarProvider>

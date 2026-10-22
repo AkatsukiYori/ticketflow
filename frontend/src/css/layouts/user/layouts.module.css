@@ -23,6 +23,28 @@
     gap: 16px;
 }
 
+.section-right {
+    display: flex;
+    gap: 8px;
+}
+
+.section-right button:last-child {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    font-size: 16px;
+    border-radius: 10px;
+    background-color: rgba(27, 73, 157, 1);
+    color: white;
+    border: none;
+    transition: background-color 0.3s;
+}
+
+.section-right button:last-child:hover {
+    background-color: rgba(27, 73, 157, 0.9);
+}
+
 .btn-icon {
     display: none;
 }
@@ -30,6 +52,21 @@
 .btn-text {
     display: inline;
 }
+
+/* Start Footer */
+.footer {
+    flex: 0.1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-top: 1px solid #f1f1f1;
+    background-color: white;
+    color: #1b1b1b;
+
+    padding: 8px 0;
+}
+/* End Footer */
 
 @media (max-width: 767px) {
     .btn-icon {
