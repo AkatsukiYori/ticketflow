@@ -69,6 +69,7 @@ tbody tr:hover {
 /* Start Pagination */
 .paginationContainer {
     display: flex;
+    flex-direction: row;
     align-items: center;
     justify-content: space-between;
     padding: 1rem;
@@ -165,8 +166,7 @@ tbody tr:hover {
 
 @media (max-width: 768px) {
     .table {
-        max-height: 60dvh;
-        overflow-x: auto;
+        max-height: auto;
         width: 100%;
         padding-right: 8px;
         box-sizing: border-box;
@@ -220,5 +220,15 @@ tbody tr:hover {
 
     .table-actions {
         gap: 0;
+    }
+
+    .data-td {
+        width: 100% !important;
+        text-align: left !important;
+    }
+
+    .paginationContainer {
+        flex-direction: column;
+        gap: 16px;
     }
 }

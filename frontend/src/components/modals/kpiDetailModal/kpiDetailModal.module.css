@@ -18,14 +18,6 @@
         transform 0.2s ease;
 }
 
-.modal-popup {
-    width: 900px;
-    background-color: white;
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-}
-
 .modal-overlay-show,
 .modal-popup-show {
     opacity: 1;
@@ -33,77 +25,191 @@
     pointer-events: auto;
 }
 
+.modal-popup {
+    display: flex;
+    flex-direction: column;
+
+    width: 900px;
+    max-width: 100%;
+    max-height: 90vh;
+    min-height: 0;
+
+    box-sizing: border-box;
+    padding: 20px;
+    border-radius: 10px;
+    background-color: white;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
 .modal-header {
+    flex: 0 0 auto;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 12px;
 }
 
-.modal-body {
-    margin: 20px 0;
-}
-
-.modal-footer {
-    display: flex;
-    justify-content: flex-end;
-    gap: 10px;
-}
-
-.container-tickets {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-}
-
-.unregistered-tickets, .registered-tickets {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    padding: 8px;
-    border-radius: 8px;
-    border: 1px solid #C4C4C4;
-}
-
-.ticket-box {
-    display: grid;
-    grid-template-columns: 40px 1fr 90px;
-    padding: 8px;
-    border: 1px solid #C4C4C4;
-    border-radius: 8px;
-    align-items: center;
-    gap: 4px;
-}
-
-.ticket-box > .ticket-desc {
-    display: flex;
-    flex-direction: column;
-    align-items: start;
-}
-
-.ticket-box > .ticket-desc > h3,
-.ticket-box > .ticket-desc > p {
+.modal-header h2 {
     margin: 0;
 }
 
-.unregistered-tickets input, .registered-tickets input {
-    width: 100%;
-    margin-top: 4px;
-    padding: 8px 0;
+.modal-body {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+    max-width: 100%;
+    max-height: 600px;
+
+    margin: 16px 0;
+
     box-sizing: border-box;
+}
+
+.modal-footer {
+    flex: 0 0 auto;
+
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+
+    margin-top: auto;
+    padding-top: 16px;
+}
+
+.container-tickets {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    box-sizing: border-box;
+}
+
+.unregistered-tickets,
+.registered-tickets {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+    padding: 8px;
+
+    border: 1px solid #C4C4C4;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.unregistered-tickets input,
+.registered-tickets input {
+    width: 100%;
+    min-width: 0;
+    margin-top: 4px;
+    padding: 8px;
+    box-sizing: border-box;
+
     border: 1px solid #C4C4C4;
     border-radius: 8px;
     background-color: transparent;
     color: #000;
-    text-indent: 8px;
 }
 
-.unregistered-tickets input::placeholder, .registered-tickets input::placeholder {
-    color: #C4C4C4;
-    opacity: 1;
+.ticket-box {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) 90px;
+    align-items: center;
+    gap: 4px;
+
+    width: 100%;
+    min-width: 0;
+    padding: 8px;
+    box-sizing: border-box;
+
+    border: 1px solid #C4C4C4;
+    border-radius: 8px;
+}
+
+.ticket-desc {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.ticket-desc h3,
+.ticket-desc p {
+    margin: 0;
+}
+
+.ticket-list {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
 
 @media (max-width: 768px) {
+    .modal-overlay {
+        align-items: stretch;
+    }
+
     .modal-popup {
-        width: 300px;
+        width: 100%;
+        max-width: 100%;
+        height: 100%;
+        max-height: 100%;
+        padding: 16px;
+        border-radius: 0;
+    }
+
+    .modal-body {
+        flex: 1 1 auto;
+        min-height: 0;
+        max-height: none;
+        overflow-y: auto;
+    }
+
+    .container-tickets {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .unregistered-tickets,
+    .registered-tickets {
+        flex: 0 0 auto;
+        width: 100%;
+        min-height: 250px;
+    }
+
+    .ticket-list {
+        flex: 1 1 auto;
+        max-height: 300px;
+    }
+
+    .ticket-box {
+        grid-template-columns: 32px minmax(0, 1fr);
+    }
+
+    .ticket-box > div:last-child {
+        grid-column: 2;
+        font-size: 12px;
+    }
+
+    .modal-footer {
+        padding-top: 12px;
+        border-top: 1px solid #eee;
     }
 }

@@ -104,6 +104,7 @@
 
 .filter {
     display: flex;
+    flex-direction: row;
     gap: 8px;
 }
 
@@ -114,6 +115,7 @@
 
 .filter-content > .filter-input {
     display: flex;
+    flex-direction: row;
     gap: 8px
 }
 
@@ -126,6 +128,7 @@
 .main-content > .content-body {
     flex: 5;
     width: 100%;
+    height: 100%;
     display: flex;
     flex-direction: row;
 }
@@ -146,6 +149,7 @@
 
 .content-body-left > .split-charts {
     display: flex;
+    flex-direction: row;
     gap: 16px;
 }
 
@@ -349,10 +353,17 @@
     }
 
     .filter {
-        gap: 10px;
+        flex-direction: column !important;
+        gap: 16px;
+    }
+
+    .filter > .filter-content > .filter-input {
+        flex-direction: column !important;
+        gap: 8px;
     }
 
     .content-header {
+        flex-direction: column;
         gap: 8px;
     }
 
@@ -361,4 +372,13 @@
         flex-direction: column;
     }
     /* End Main */
+
+    .content-body {
+        flex-direction: column !important;
+    }
+
+    .split-charts {
+        flex-direction: column !important;
+        gap: 8px;
+    }
 }

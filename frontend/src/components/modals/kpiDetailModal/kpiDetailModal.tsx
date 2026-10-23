@@ -59,8 +59,7 @@ export default function KpiDetailModal({ open, unregisterTickets = [], registerT
                     <h2>Assign Ticket to KPI</h2>
                     <Buttons label="X" func="header-close" btnTitle="Close" onClick={onClose} />
                 </div>
-                <div className={Styles['modal-body']} style={{ display: "flex", flexDirection: "column", gap: "8px", maxHeight: "600px", overflowY: "auto", scrollbarWidth: "none" }}>
-                    {/* <p style={{ marginTop: "0" }}>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Vel, consequatur.</p> */}
+                <div className={Styles['modal-body']}>
                     <div className={Styles['container-tickets']}>
                         <div className={Styles['unregistered-tickets']}>
                             <div style={{ flex: "0 0 auto" }}>
@@ -73,7 +72,7 @@ export default function KpiDetailModal({ open, unregisterTickets = [], registerT
                                     onChange={(e) => onSearch(e.target.value)}
                                 />
                             </div>
-                            <div style={{ flex: 1, overflowY: "auto", scrollbarWidth: "auto", display: "flex", flexDirection: "column", gap: "8px", maxHeight: "400px" }}>
+                            <div className={Styles['ticket-list']}>
                                 {unregisterTickets.length > 0 ?
                                     (unregisterTickets.map((item, index) => {
                                         const isChecked = selectedTicketsRegister.includes(item.id);
@@ -137,7 +136,7 @@ export default function KpiDetailModal({ open, unregisterTickets = [], registerT
                                     onChange={(e) => onSearch(e.target.value)}
                                 />
                             </div>
-                            <div style={{ flex: 1, overflowY: "auto", scrollbarWidth: "auto", display: "flex", flexDirection: "column", gap: "8px", maxHeight: "400px" }}>
+                            <div className={Styles['ticket-list']}>
                                 {registerTickets.length > 0 ?
                                     (registerTickets.map((item, index) => {
                                         const isChecked = selectedTicketsUnregister.includes(item.id);
