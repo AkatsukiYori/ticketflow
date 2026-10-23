@@ -23,9 +23,35 @@
     gap: 16px;
 }
 
-.section-right {
+.section-left > .logo > img {
+    width: 60px;
+    height: auto;
+}
+
+.section-right > .section-desktop-button {
     display: flex;
     gap: 8px;
+}
+
+.section-right > .section-mobile-button {
+    display: none;
+}
+
+.section-right button:first-child {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    font-size: 16px;
+    border-radius: 10px;
+    background-color: transparent;
+    color: rgb(27, 73, 157);
+    border: 1px solid rgb(27, 73, 157);
+    transition: background-color 0.3s;
+}
+
+.section-right button:first-child:hover {
+    background-color: rgba(27, 73, 157, 0.1);
 }
 
 .section-right button:last-child {
@@ -43,6 +69,14 @@
 
 .section-right button:last-child:hover {
     background-color: rgba(27, 73, 157, 0.9);
+}
+
+.title h2, .title p {
+    margin: 0;
+}
+
+.title p {
+    font-size: 15px;
 }
 
 .btn-icon {
@@ -69,6 +103,54 @@
 /* End Footer */
 
 @media (max-width: 767px) {
+    .navHeader {
+        padding: 8px;
+    }
+
+    .section-left {
+        height: 30px;
+    }
+
+    .section-left > .logo > img {
+        width: 40px;
+        height: auto;
+    }
+
+    .section-right > .section-desktop-button {
+        display: none;
+    }
+
+    .section-right > .section-mobile-button {
+        display: flex;
+        gap: 8px;
+    }
+
+    .section-right button:first-child {
+        height: 100%;
+        background-color: transparent;
+        color: rgb(27, 73, 157);
+        border: 1px solid rgb(27, 73, 157);
+    }
+
+    .section-right button:last-child {
+        height: 100%;
+        background-color: rgba(27, 73, 157, 1);
+        color: white;
+        border: none;
+    }
+
+    .title h2, .title p {
+        margin: 0;
+    }
+
+    .title h2 {
+        font-size: 16px;
+    }
+
+    .title p {
+        font-size: 12px;
+    }
+
     .btn-icon {
         display: inline;
     }

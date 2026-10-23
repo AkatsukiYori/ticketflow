@@ -213,6 +213,10 @@
     /* End Index */
 
     /* Start Check Status */
+    .main-content-status {
+        padding: 8px 16px;
+    }
+
     .filter {
         flex-direction: column;
         gap: 8px;
@@ -254,4 +258,15 @@
         justify-content: center;
     }
     /* End New Ticket */
+
+    /* START: PAGINATION */
+    .pagination {
+        flex-direction: column;
+        gap: 16px;
+    }
+    /* END: PAGINATION */
+
+    .actions > button {
+        width: 100%;
+    }
 }

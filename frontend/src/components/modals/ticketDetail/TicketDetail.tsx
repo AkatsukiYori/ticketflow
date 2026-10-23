@@ -46,7 +46,7 @@ export default function TicketDetailModal({ open, data, onClose }: Props) {
                     </div>
                     <Buttons label="X" func="header-close" btnTitle="Close" onClick={onClose} />
                 </div>
-                <div className={Styles['modal-body']} style={{ display: "flex", flexDirection: "row" }}>
+                <div className={Styles['modal-body']}>
                     <div style={{ flex: 2 }}>
                         <div className={Styles['modal-body-content']}>
                             <h4>Information</h4>
@@ -214,7 +214,7 @@ export default function TicketDetailModal({ open, data, onClose }: Props) {
                             ) : "No Rating"}
                         </div>
                     </div>
-                    <div style={{ flex: 1 }}>
+                    <div style={{ flex: 1, width: "100%" }}>
                         <h4 style={{ margin: 0 }}>Feedback</h4>
                         <div>
                             {feedbackData?.length > 0 ? (

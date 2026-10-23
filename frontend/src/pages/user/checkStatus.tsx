@@ -249,7 +249,15 @@ export default function CheckTicketStatus() {
                 {data.length > 0 ? (
                     <>
                         {paginationData.map((ticket: any, _index: number) => (
-                            <Card key={ticket.id} data={ticket} onClickClosed={handleModalClosed} onClickResponse={handleModalResponse} onClickOpenTicket={handleModalOpenTicket} onClickLogs={handleModalLogs} onClickRating={handleModalRating} />
+                            <Card
+                                key={ticket.id}
+                                data={ticket}
+                                onClickClosed={handleModalClosed}
+                                onClickResponse={handleModalResponse}
+                                onClickOpenTicket={handleModalOpenTicket}
+                                onClickLogs={handleModalLogs}
+                                onClickRating={handleModalRating}
+                            />
                         ))}
                     </>
                 ) : (

@@ -1,6 +1,6 @@
 .card-content {
     border: 2px solid #f1f1f1;
-    padding: 16px 32px;
+    padding: 16px;
     border-radius: 8px;
 
     display: flex;
@@ -24,6 +24,10 @@
     color: #1a4f91;
 }
 
+.card-content > .card-content-right {
+    display: block;
+}
+
 .card-body .card-body-top {
     display: flex;
     justify-content: flex-start;
@@ -39,8 +43,12 @@
     gap: 12px;
 }
 
+.card-body > p {
+    white-space: normal;
+}
 /* Start: Card Footer */
 .card-footer {
+    width: 100%;
     display: flex;
     gap: 8px;
     margin-top: 16px;
@@ -108,3 +116,20 @@
     background-color: #FEF08A;
 }
 /* End: Card Footer */
+
+@media (max-width: 768px) {
+    .card-content {
+        padding: 8px 16px;
+    }
+
+    .card-body > p {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+    }
+
+    .card-content > .card-content-right {
+        display: none;
+    }
+}

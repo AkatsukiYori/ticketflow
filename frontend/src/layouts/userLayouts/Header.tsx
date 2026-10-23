@@ -1,6 +1,6 @@
+import { Home, LogIn } from "lucide-react";
 import logo from "../../assets/logo.webp";
 import Styles from "../../css/layouts/user/layouts.module.css";
-import { Buttons } from "../../components/buttons/Button";
 import { useNavigate } from "react-router-dom";
 
 export default function Header() {
@@ -9,17 +9,23 @@ export default function Header() {
     return (
         <header className={Styles['navHeader']}>
             <section className={Styles['section-left']}>
-                <div className="logo">
-                    <img src={logo} alt="logo" loading="lazy" style={{ width: "60px", height: "auto" }} />
+                <div className={Styles['logo']}>
+                    <img src={logo} alt="logo" loading="lazy" />
                 </div>
-                <div className="title">
-                    <h2 style={{ margin: 0 }}>TicketFlow</h2>
-                    <p style={{ margin: 0, fontSize: 15 }}>Sistem HelpDesk Internal</p>
+                <div className={Styles['title']}>
+                    <h2>TicketFlow</h2>
+                    <p>Sistem HelpDesk Internal</p>
                 </div>
             </section>
             <section className={Styles['section-right']}>
-                <Buttons label="Beranda" func="home" btnTitle="Beranda" onClick={() => navigate("/")} />
-                <Buttons label="Login" btnTitle="Login" onClick={() => navigate("/admin-login")} />
+                <div className={Styles['section-desktop-button']}>
+                    <button title="Beranda" onClick={() => navigate("/")}>Beranda</button>
+                    <button title="Login" onClick={() => navigate("/admin-login")}>Login</button>
+                </div>
+                <div className={Styles['section-mobile-button']}>
+                    <button title="Beranda" onClick={() => navigate("/")}><Home size={16} /></button>
+                    <button title="Login" onClick={() => navigate("/admin-login")}><LogIn size={16} /></button>
+                </div>
             </section>
         </header>
     );

@@ -47,7 +47,15 @@ export default function Card({ data, onClickClosed, onClickResponse, onClickOpen
                         <div className={Styles['card-body']}>
                             <div className={Styles['card-body-top']}>
                                 <div>
-                                    <h3 style={{ marginBottom: 0, marginTop: 0 }}>{data.ticket_title} </h3>
+                                    <a
+                                        onClick={() => setOpen(true)}
+                                        style={{
+                                            marginBottom: 0,
+                                            marginTop: 0,
+                                            fontWeight: "bold",
+                                            fontSize: "18px",
+                                            cursor: "pointer"
+                                        }}>{data.ticket_title} </a>
                                     {data.status === "completed" && data.closed_at ?
                                             <span style={{ backgroundColor: "#dfdfdf", padding: "4px 16px", borderRadius: "16px", fontSize: 12 }}>Closed</span>
                                         : data.status === "pending" ? 
