@@ -95,7 +95,6 @@ export default function KPI() {
         staleTime: 0,
     });
 
-    console.log(data);
     const { data: user } = useQuery({
         queryKey: ["user"],
         queryFn: fetchUser,
@@ -457,22 +456,150 @@ export default function KPI() {
                     { key: "realisasi_per_tahun", width: 30 },
                     { key: "score", width: 30 },
                     { key: "total_score", width: 15 },
+
+                    { key: "total_ticket_januari", width: 15 },
                     { key: "realisasi_januari", width: 15 },
+
+                    { key: "total_ticket_februari", width: 15 },
                     { key: "realisasi_februari", width: 15 },
+
+                    { key: "total_ticket_maret", width: 15 },
                     { key: "realisasi_maret", width: 15 },
+
+                    { key: "total_ticket_april", width: 15 },
                     { key: "realisasi_april", width: 15 },
+
+                    { key: "total_ticket_mei", width: 15 },
                     { key: "realisasi_mei", width: 15 },
+
+                    { key: "total_ticket_juni", width: 15 },
                     { key: "realisasi_juni", width: 15 },
+
+                    { key: "total_ticket_juli", width: 15 },
                     { key: "realisasi_juli", width: 15 },
+
+                    { key: "total_ticket_agustus", width: 15 },
                     { key: "realisasi_agustus", width: 15 },
+
+                    { key: "total_ticket_september", width: 15 },
                     { key: "realisasi_september", width: 15 },
+
+                    { key: "total_ticket_oktober", width: 15 },
                     { key: "realisasi_oktober", width: 15 },
+
+                    { key: "total_ticket_november", width: 15 },
                     { key: "realisasi_november", width: 15 },
+
+                    { key: "total_ticket_desemebr", width: 15 },
                     { key: "realisasi_desember", width: 15 }
                 ];
     
                 // START: ROW REALIZATION
-                worksheet.mergeCells("A1:Q1");
+                worksheet.mergeCells("A1:AC1");
+
+                worksheet.mergeCells("A3:A4");
+                worksheet.mergeCells("B3:B4");
+                worksheet.mergeCells("C3:C4");
+                worksheet.mergeCells("D3:D4");
+                worksheet.mergeCells("E3:E4");
+
+                worksheet.getCell("A3").value = "No";
+                worksheet.getCell("B3").value = "Key Performance Indicators";
+                worksheet.getCell("C3").value = "Realisasi Per Tahun";
+                worksheet.getCell("D3").value = "Score";
+                worksheet.getCell("E3").value = "Total Score";
+
+                // Column Januari
+                worksheet.mergeCells("F3:G3");
+                worksheet.getCell("F3").value  = "Januari";
+                worksheet.getCell("F4").value  = "Total Ticket";
+                worksheet.getCell("G4").value  = "Realisasi";
+
+                // Column Februari
+                worksheet.mergeCells("H3:I3");
+                worksheet.getCell("H3").value  = "Februari";
+                worksheet.getCell("H4").value  = "Total Ticket";
+                worksheet.getCell("I4").value  = "Realisasi";
+
+                // Column Maret
+                worksheet.mergeCells("J3:K3");
+                worksheet.getCell("J3").value  = "Maret";
+                worksheet.getCell("J4").value  = "Total Ticket";
+                worksheet.getCell("K4").value  = "Realisasi";
+
+                // Column April
+                worksheet.mergeCells("L3:M3");
+                worksheet.getCell("L3").value  = "April";
+                worksheet.getCell("L4").value  = "Total Ticket";
+                worksheet.getCell("M4").value  = "Realisasi";
+
+                // Column Mei
+                worksheet.mergeCells("N3:O3");
+                worksheet.getCell("N3").value  = "Mei";
+                worksheet.getCell("N4").value  = "Total Ticket";
+                worksheet.getCell("O4").value  = "Realisasi";
+
+                // Column Juni
+                worksheet.mergeCells("P3:Q3");
+                worksheet.getCell("P3").value  = "Juni";
+                worksheet.getCell("P4").value  = "Total Ticket";
+                worksheet.getCell("Q4").value  = "Realisasi";
+
+                // Column Juli
+                worksheet.mergeCells("R3:S3");
+                worksheet.getCell("R3").value  = "Juli";
+                worksheet.getCell("R4").value  = "Total Ticket";
+                worksheet.getCell("S4").value  = "Realisasi";
+
+                // Column Agustus
+                worksheet.mergeCells("T3:U3");
+                worksheet.getCell("T3").value  = "Agustus";
+                worksheet.getCell("T4").value  = "Total Ticket";
+                worksheet.getCell("U4").value  = "Realisasi";
+
+                // Column September
+                worksheet.mergeCells("V3:W3");
+                worksheet.getCell("V3").value  = "September";
+                worksheet.getCell("V4").value  = "Total Ticket";
+                worksheet.getCell("W4").value  = "Realisasi";
+
+                // Column Oktober
+                worksheet.mergeCells("X3:Y3");
+                worksheet.getCell("X3").value  = "Oktober";
+                worksheet.getCell("X4").value  = "Total Ticket";
+                worksheet.getCell("Y4").value  = "Realisasi";
+
+                // Column November
+                worksheet.mergeCells("Z3:AA3");
+                worksheet.getCell("Z3").value  = "November";
+                worksheet.getCell("Z4").value  = "Total Ticket";
+                worksheet.getCell("AA4").value  = "Realisasi";
+
+                // Column Desember
+                worksheet.mergeCells("AB3:AC3");
+                worksheet.getCell("AB3").value  = "Desember";
+                worksheet.getCell("AB4").value  = "Total Ticket";
+                worksheet.getCell("AC4").value  = "Realisasi";
+
+                [3, 4].forEach((rowNumber) => {
+                    worksheet.getRow(rowNumber).eachCell((cell) => {
+                        cell.font = { bold: true };
+                        cell.alignment = {
+                            horizontal: "center",
+                            vertical: "middle",
+                            wrapText: true,
+                        };
+                        cell.border = {
+                            top: { style: "thin" },
+                            left: { style: "thin" },
+                            bottom: { style: "thin" },
+                            right: { style: "thin" },
+                        };
+                    });
+                });
+
+                worksheet.getRow(3).height = 25;
+                worksheet.getRow(4).height = 30;
     
                 const titleCell = worksheet.getCell("A1");
                 titleCell.value = `KPI - ${getUser.toUpperCase()}`;
@@ -497,43 +624,6 @@ export default function KPI() {
     
                 worksheet.getRow(1).height = 30;
     
-                const headerRow = worksheet.getRow(3);
-                headerRow.values = [
-                    "No",
-                    "Key Performance Indicators",
-                    "Realisasi Per Tahun",
-                    "Score",
-                    "Total Score",
-                    "Realisasi Januari",
-                    "Realisasi Februari",
-                    "Realisasi Maret",
-                    "Realisasi April",
-                    "Realisasi Mei",
-                    "Realisasi Juni",
-                    "Realisasi Juli",
-                    "Realisasi Agustus",
-                    "Realisasi September",
-                    "Realisasi Oktober",
-                    "Realisasi November",
-                    "Realisasi Desember"
-                ];
-                headerRow.eachCell((cell) => {
-                    cell.font = {
-                        bold: true
-                    },
-                    cell.alignment = {
-                        horizontal: "center",
-                        vertical: "middle",
-                        wrapText: true
-                    },
-                    cell.border = {
-                        top: { style: "thin" },
-                        left: { style: "thin" },
-                        bottom: { style: "thin" },
-                        right: { style: "thin" }
-                    }
-                });
-    
                 (data ?? []).forEach((kpi: any, index: number) => {
                     const userDetails = (kpi.kpi_detail ?? []).filter(
                         (detail: any) => detail.fk_user_id?.id === user.id
@@ -553,6 +643,20 @@ export default function KPI() {
                         }).length;
                     };
 
+                    const getTotalTickets = (month: number) => {
+                        return userDetails.filter((detail: any) => {
+                            const reportDate = detail.fk_ticket_id?.report_date;
+
+                            if(!reportDate) return false;
+
+                            const date = new Date(reportDate);
+
+                            return (
+                                date.getFullYear() === new Date().getFullYear() && date.getMonth() + 1 === month
+                            );
+                        }).length;
+                    }
+
                     const realizationPerYear = Array.from(
                         { length: 12 },
                         (_, i) => getRealization(i + 1)
@@ -562,20 +666,43 @@ export default function KPI() {
                         no: index + 1,
                         key_performance_indicators: kpi.name,
                         realisasi_per_tahun: realizationPerYear,
-                        score: 0,
-                        total_score: 0,
+
+                        total_ticket_januari: getTotalTickets(1),
                         realisasi_januari: getRealization(1),
+
+                        total_ticket_februari: getTotalTickets(2),
                         realisasi_februari: getRealization(2),
+
+                        total_ticket_maret: getTotalTickets(3),
                         realisasi_maret: getRealization(3),
+
+                        total_ticket_april: getTotalTickets(4),
                         realisasi_april: getRealization(4),
+
+                        total_ticket_mei: getTotalTickets(5),
                         realisasi_mei: getRealization(5),
+
+                        total_ticket_juni: getTotalTickets(6),
                         realisasi_juni: getRealization(6),
+
+                        total_ticket_juli: getTotalTickets(7),
                         realisasi_juli: getRealization(7),
+
+                        total_ticket_agustus: getTotalTickets(8),
                         realisasi_agustus: getRealization(8),
+
+                        total_ticket_september: getTotalTickets(9),
                         realisasi_september: getRealization(9),
+
+                        total_ticket_oktober: getTotalTickets(10),
                         realisasi_oktober: getRealization(10),
+
+                        total_ticket_november: getTotalTickets(11),
                         realisasi_november: getRealization(11),
+
+                        total_ticket_desember: getTotalTickets(12),
                         realisasi_desember: getRealization(12),
+                        // Lanjutkan sampai Desember.
                     });
     
                     row.eachCell((cell) => {

@@ -327,7 +327,7 @@ export default function CheckTicketStatus() {
 
             <ResponseModal open={open} onClose={() => setOpen(false)} onClick={handleResponTicket} />
             <ConfirmModal open={confirmModal} onClose={() => setConfirmModal(false)} isTicket={false} message={`Apakah anda yakin ingin menutup tiket #${ticketNo}? Pastikan kendala anda sudah teratasi sebelum menutup tiket. Dengan menutup tiket, ini menandai laporan anda sudah terselesaikan sepenuhnya.`} label="Konfirmasi Tutup Tiket" btnCancel="Batal" btnYes="Tutup Tiket" onConfirm={handleCloseTicket} />
-            <ReopenModal open={openTicket} onClose={() => setOpenTicket(false)} data={selectedTicket} onClick={handleOpenTicket} />
+            <ReopenModal open={openTicket} onClose={() => setOpenTicket(false)} data={selectedTicket} onClick={handleOpenTicket} role="" />
             <LogsModal open={openLogs} onClose={() => setOpenLogs(false)} ticketId={ticketId} />
             <RatingModal open={openRating} onClose={() => setOpenRating(false)} ticketNo={ticketNo} onClick={handleSubmitRating} />
         </main>

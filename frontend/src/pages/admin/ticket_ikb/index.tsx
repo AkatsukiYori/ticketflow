@@ -272,7 +272,7 @@ export default function TicketIKB() {
             <ConfirmModal open={confirmOpen} onClose={() => setConfirmOpen(false)} isTicket={true} isAssign={isAssign} data={ticketDetail} label="Are you sure?" btnCancel="Cancel" btnYes="Yes" />
             <ReassignModal open={reassignOpen} onClose={() => setReassignOpen(false)} data={ticketDetail} isReassign={isReassign} userId={userId} userRole={userRole} />
             <FeedbackModal open={isFeedbackOpen} onClose={() => setIsFeedbackOpen(false)} mode={mode} ticket={ticketDetail} userRole={userRole} />
-            <ReopenModal open={reOpenModal} onClose={() => setReOpenModal(false)} data={ticketDetail} onClick={handleSubmitOpenTicket} />
+            <ReopenModal open={reOpenModal} onClose={() => setReOpenModal(false)} data={ticketDetail} onClick={handleSubmitOpenTicket} role={role} />
             <TicketModal open={editOpen} onClose={() => setEditOpen(false)} onSubmit={handleSubmitEdit} />
             <AssignProgrammerModal open={assignProgrammerOpen} onClose={() => setAssignProgrammerOpen(false)} data={ticketDetail} userId={userId} />
         </>

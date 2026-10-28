@@ -3,6 +3,7 @@ import prisma from "../../prisma";
 import * as TicketDTO from "../../dtos/tickets/tickets_dto";
 import fs from "fs/promises";
 import { notifyNewTicket } from "../../services/ticketNotification.service";
+import { includes } from "zod";
 
 function MakeDate() {
     return new Date();
@@ -206,6 +207,16 @@ export const FilterTicketDAO = async (filterData: any) => {
                 fk_category_id: { select: { name: true } },
                 fk_users_id: { select: { username: true } },
                 images: { select: { filename: true } },
+                kpi_detail: {
+                    where: {
+                        NOT: {
+                            deleted_at: null
+                        }
+                    },
+                    select: {
+                        id: true
+                    }
+                },
                 log: {
                     select: {
                         auto_closed: true,
@@ -594,8 +605,26 @@ export const ClosedTicketDAO = async (ticketNo: string) => {
 export const ReOpenTicketDAO = async (ticketNo: string) => {
     try {
         await prisma.$transaction(async (tx: any) => {
-            const ticket = await tx.tickets.findFirst({ where: { ticket_no: ticketNo } });
+            const ticket = await tx.tickets.findFirst({
+                includes: {
+                    kpi_detail: {
+                        where: {
+                            NOT: {
+                                deleted_at: null
+                            }
+                        },
+                        select: {
+                            id: true
+                        }
+                    }
+                },
+                where: { ticket_no: ticketNo }
+            });
             if(ticket) {
+                if(ticket.kpi_detail !== null) {
+                    throw new Error("Ticket cannot be opened. It has been assign to KPI Point by Admin.");
+                }
+
                 await tx.rating.deleteMany({
                     where: { ticket_id: ticket.id }
                 });

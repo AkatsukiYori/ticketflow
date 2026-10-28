@@ -281,6 +281,11 @@
     transition: 0.3s;
 }
 
+button:disabled {
+    opacity: 0.6;
+    color: white;
+}
+
 @media (max-width: 768px) {
     .btn_add_mobile {
         display: flex;

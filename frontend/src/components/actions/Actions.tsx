@@ -86,7 +86,7 @@ export const ActionDropdown = ({ onAssign, onReject, onComplete, onRemove, onReo
                     left: position.left,
                     zIndex: 9999
                 }}>
-                    {canAssignProgrammer && onAssignProgrammer && (
+                    {canAssignProgrammer && onAssignProgrammer && !isClosed && (
                         <button onClick={() => handleClick(onAssignProgrammer)}>
                             <UserStar size={15} />
                             Assign Programmer
@@ -135,7 +135,7 @@ export const ActionDropdown = ({ onAssign, onReject, onComplete, onRemove, onReo
                         </button>
                     )}
 
-                    {isClosed && (
+                    {isClosed && !canReOpen && (
                         <p>Ticket has Closed.</p>
                     )}
 
