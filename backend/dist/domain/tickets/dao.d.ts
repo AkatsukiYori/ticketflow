@@ -10,6 +10,9 @@ export declare const GetTicketById: (id: number) => Promise<({
         name: string;
         id: number;
     };
+    kpi_detail: {
+        id: number;
+    } | null;
     fk_users_id: {
         username: string;
     } | null;
@@ -59,6 +62,9 @@ export declare const GetAllTicketDAO: (filter: any) => Promise<({
     fk_category_id: {
         name: string;
     };
+    kpi_detail: {
+        id: number;
+    } | null;
     fk_users_id: {
         username: string;
     } | null;
