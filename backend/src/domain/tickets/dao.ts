@@ -18,7 +18,15 @@ export const GetTicketById = async (id: number) => {
                 fk_category_id: { select: { name: true, id: true } },
                 fk_users_id: { select: { username: true } },
                 images: { select: { filename: true } },
-                rating: { select: { score: true } }
+                rating: { select: { score: true } },
+                kpi_detail: {
+                    where: {
+                        deleted_at: null
+                    },
+                    select: {
+                        id: true
+                    }
+                },
             },
             where: {
                 id: id,
@@ -89,7 +97,15 @@ export const GetAllTicketDAO = async (filter: any) => {
                 fk_member: { select: { username: true } },
                 fk_department: { select: { name: true } },
                 fk_category_id: { select: { name: true } },
-                fk_users_id: { select: { username: true } }
+                fk_users_id: { select: { username: true } },
+                kpi_detail: {
+                    where: {
+                        deleted_at: null
+                    },
+                    select: {
+                        id: true
+                    }
+                },
             },
             where: { AND: whereClause },
             orderBy: {
@@ -209,9 +225,7 @@ export const FilterTicketDAO = async (filterData: any) => {
                 images: { select: { filename: true } },
                 kpi_detail: {
                     where: {
-                        NOT: {
-                            deleted_at: null
-                        }
+                        deleted_at: null
                     },
                     select: {
                         id: true

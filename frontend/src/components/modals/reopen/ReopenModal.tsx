@@ -11,7 +11,7 @@ type Props = {
 }
 
 export default function ReopenModal({ open, onClick, onClose, data, role } : Props) {
-    const isDisabled = data?.kpi_detail != null;
+    const isDisabled = data?.kpi_detail !== null;
     const isRoleAdmin = role === "admin";
 
     const message = isDisabled && !isRoleAdmin ?
