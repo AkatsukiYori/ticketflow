@@ -490,7 +490,7 @@ export default function KPI() {
                     { key: "total_ticket_november", width: 15 },
                     { key: "realisasi_november", width: 15 },
 
-                    { key: "total_ticket_desemebr", width: 15 },
+                    { key: "total_ticket_desember", width: 15 },
                     { key: "realisasi_desember", width: 15 }
                 ];
     
@@ -665,6 +665,8 @@ export default function KPI() {
                     const row = worksheet.addRow({
                         no: index + 1,
                         key_performance_indicators: kpi.name,
+                        score: 0,
+                        total_score: 0,
                         realisasi_per_tahun: realizationPerYear,
 
                         total_ticket_januari: getTotalTickets(1),
@@ -702,7 +704,6 @@ export default function KPI() {
 
                         total_ticket_desember: getTotalTickets(12),
                         realisasi_desember: getRealization(12),
-                        // Lanjutkan sampai Desember.
                     });
     
                     row.eachCell((cell) => {
@@ -719,6 +720,51 @@ export default function KPI() {
                         };
                     });
                 });
+
+                // START: GRAND TOTAL COUNTER
+                const firstDataRow = 5;
+                const grandTotalRowCounter = worksheet.rowCount + 1;
+                const lastDataRow = grandTotalRowCounter - 1;
+
+                worksheet.mergeCells(`A${grandTotalRowCounter}:B${grandTotalRowCounter}`);
+                worksheet.getCell(`A${grandTotalRowCounter}`).value = "Total";
+                worksheet.getRow(grandTotalRowCounter).height = 25;
+
+                let yearlyTotal = 0;
+                for(let rowNumber = firstDataRow; rowNumber <= lastDataRow; rowNumber++) {
+                    yearlyTotal += Number(worksheet.getCell(`C${rowNumber}`).value ?? 0);
+                }
+
+                worksheet.getCell(`C${grandTotalRowCounter}`).value = yearlyTotal
+
+                for(let colNumber = 6; colNumber <= 29; colNumber++) {
+                    let total = 0;
+
+                    for(let rowNumber = firstDataRow; rowNumber <= lastDataRow; rowNumber++) {
+                        total += Number(worksheet.getCell(rowNumber, colNumber).value ?? 0);
+                    }
+
+                    worksheet.getCell(grandTotalRowCounter, colNumber).value = total;
+                }
+
+                worksheet.getCell(`D${grandTotalRowCounter}`).value = 0;
+                worksheet.getCell(`E${grandTotalRowCounter}`).value = 0;
+
+                worksheet.getRow(grandTotalRowCounter).eachCell({ includeEmpty: true }, (cell) => {
+                    cell.font = { bold: true },
+                    cell.alignment = {
+                        vertical: "middle",
+                        horizontal: Number(cell.col) <= 2 ? "left" : "center",
+                        wrapText: true
+                    },
+                    cell.border = {
+                        bottom: { style: "thin" },
+                        left: { style: "thin" },
+                        right: { style: "thin" },
+                        top: { style: "thin" },
+                    }
+                });
+                // END: GRAND TOTAL COUNTER
             }
             // END: ROW REALIZATION
         });
