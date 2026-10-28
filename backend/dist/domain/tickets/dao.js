@@ -193,6 +193,16 @@ const FilterTicketDAO = async (filterData) => {
                 fk_category_id: { select: { name: true } },
                 fk_users_id: { select: { username: true } },
                 images: { select: { filename: true } },
+                kpi_detail: {
+                    where: {
+                        NOT: {
+                            deleted_at: null
+                        }
+                    },
+                    select: {
+                        id: true
+                    }
+                },
                 log: {
                     select: {
                         auto_closed: true,
@@ -557,8 +567,25 @@ exports.ClosedTicketDAO = ClosedTicketDAO;
 const ReOpenTicketDAO = async (ticketNo) => {
     try {
         await prisma_1.default.$transaction(async (tx) => {
-            const ticket = await tx.tickets.findFirst({ where: { ticket_no: ticketNo } });
+            const ticket = await tx.tickets.findFirst({
+                includes: {
+                    kpi_detail: {
+                        where: {
+                            NOT: {
+                                deleted_at: null
+                            }
+                        },
+                        select: {
+                            id: true
+                        }
+                    }
+                },
+                where: { ticket_no: ticketNo }
+            });
             if (ticket) {
+                if (ticket.kpi_detail !== null) {
+                    throw new Error("Ticket cannot be opened. It has been assign to KPI Point by Admin.");
+                }
                 await tx.rating.deleteMany({
                     where: { ticket_id: ticket.id }
                 });

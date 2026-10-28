@@ -173,6 +173,9 @@ export declare const FilterTicketServices: (filterData: any) => Promise<({
     fk_category_id: {
         name: string;
     };
+    kpi_detail: {
+        id: number;
+    } | null;
     fk_users_id: {
         username: string;
     } | null;
