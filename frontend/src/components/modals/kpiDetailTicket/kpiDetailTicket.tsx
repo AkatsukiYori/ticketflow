@@ -7,7 +7,7 @@ type Props = {
     onClose: () => void;
 }
 
-export default function KpiDetailTicket({ open, data, onClose } : Props) {
+export default function KpiDetailTicket({ open, onClose } : Props) {
     if(!open) return null;
 
     return (
