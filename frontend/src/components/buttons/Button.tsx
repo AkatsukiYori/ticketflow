@@ -1,4 +1,4 @@
-import { Plus, Trash, Pencil, RefreshCcw, Info, Home, CircleCheckBig, CircleX, X } from "lucide-react";
+import { Plus, Trash, Pencil, RefreshCcw, Info, Home, CircleCheckBig, CircleX, X, Settings } from "lucide-react";
 import "../../components/buttons/button.css";
 
 type Props = {
@@ -33,7 +33,9 @@ export function Buttons({ label, func, onClick, btnTitle, style, isDisabled }: P
             case "add-more":
                 return <Plus />
             case "remove-desc":
-                return <X />
+                return <X />;
+            case "manage":
+                return <Settings />
             default:
                 return null;
         }

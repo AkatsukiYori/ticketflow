@@ -14,6 +14,7 @@ import KpiDetailModal from "../../../components/modals/kpiDetailModal/kpiDetailM
 
 import ExcelJS from "exceljs";
 import { saveAs } from "file-saver";
+import KpiDetailTicket from "../../../components/modals/kpiDetailTicket/kpiDetailTicket";
 
 type RegisterPayload = {
     tickets: number[];
@@ -33,6 +34,7 @@ export default function KPI() {
     const [open, setOpen] = useState(false);
     const [confirmOpen, setConfirmOpen] = useState(false);
     const [detailOpen, setDetailOpen] = useState(false);
+    const [detailTicketOpen, setDetailTicketOpen] = useState(false);
 
     const [mode, setMode] = useState<"create" | "edit">("create");
     const [selected, setSelected] = useState<any>(null);
@@ -195,6 +197,10 @@ export default function KPI() {
         setSelectedID(id);
     }
 
+    function handleModalTicketDetail() {
+        setDetailTicketOpen(true);
+    }
+
     function handleRegister(tickets: number[]) {
         if(!selectedID || !user?.id) return;
 
@@ -218,7 +224,7 @@ export default function KPI() {
         setTicketSearch(ticketTitle);
     }
 
-    const getColumns = useMemo(() => kpiColumns(handleModalUpdate, handleModalDelete, handleModalDetail), [handleModalUpdate, handleModalDelete, handleModalDetail]);
+    const getColumns = useMemo(() => kpiColumns(handleModalUpdate, handleModalDelete, handleModalDetail, handleModalTicketDetail), [handleModalUpdate, handleModalDelete, handleModalDetail, handleModalTicketDetail]);
     
     const table = useReactTable({
         data: data ?? [],
@@ -841,6 +847,11 @@ export default function KPI() {
                 onRegister={handleRegister}
                 onUnregister={handleUnregister}
                 onSearch={handleTicketSearch}
+            />
+
+            <KpiDetailTicket
+                open={detailTicketOpen}
+                onClose={() => setDetailTicketOpen(false)}
             />
         </>
     );
