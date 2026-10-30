@@ -179,6 +179,10 @@
     gap: 8px;
 }
 
+.user-tables > div:last-child > table > .table-scroll {
+    max-height: 500px !important;
+}
+
 @media (max-width: 768px) {
     .modal-overlay {
         align-items: stretch;
