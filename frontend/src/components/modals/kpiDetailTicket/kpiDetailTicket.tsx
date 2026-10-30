@@ -11,9 +11,12 @@ type Props = {
     data: any;
     activeStatusId: number | null;
     onClose: () => void;
+
+    ticketTitleSearch: (title: string) => void;
+    ticketNoSearch: (no_ticket: string) => void;
 }
 
-export default function KpiDetailTicket({ open, onClose, data, activeStatusId } : Props) {
+export default function KpiDetailTicket({ open, onClose, data, activeStatusId, ticketTitleSearch, ticketNoSearch } : Props) {
     const [activeUserId, setActiveUserId] = useState<number | null>(null);
 
     useEffect(() => {
@@ -88,11 +91,13 @@ export default function KpiDetailTicket({ open, onClose, data, activeStatusId } 
                                 type="text"
                                 placeholder="Search ticket no..."
                                 autoComplete="off"
+                                onChange={(e) => ticketNoSearch(e.target.value)}
                             />
                             <input
                                 type="text"
                                 placeholder="Search ticket title..."
                                 autoComplete="off"
+                                onChange={(e) => ticketTitleSearch(e.target.value)}
                             />
                         </div>
                         <div>

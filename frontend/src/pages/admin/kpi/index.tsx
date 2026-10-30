@@ -46,7 +46,13 @@ export default function KPI() {
     const [ticketSearch, setTicketSearch] = useState("");
     const [deleteID, setDeletedID] = useState<number | null>(null);
 
+    // Filter
+    const [ticketNoSearch, setTicketNoSearch] = useState("");
+    const [ticketTitleSearch, setTicketTitleSearch] = useState("");
+
     const [debouncedSearch, setDebouncedSearch] = useState("");
+    const [debouncedTicketNoSearch, setDebouncedTicketNoSearch] = useState("");
+    const [debouncedTicketTitleSearch, setDebouncedTicketTitleSearch] = useState("");
 
     const fetchKPI = useCallback(async () => {
         try {
@@ -91,10 +97,11 @@ export default function KPI() {
         }
     }, [callApi]);
 
-    const fetchUserTickets = useCallback(async(kpiId: number) => {
+    const fetchUserTickets = useCallback(async(kpiId: number, ticketNo?: string, ticketTitle?: string) => {
         try {
-            return await callApi("get", `/kpi/get-user-tickets/${kpiId}`);
+            return await callApi("get", `/kpi/get-user-tickets/${kpiId}?ticketNo=${encodeURIComponent(ticketNo ?? "")}&ticketTitle=${encodeURIComponent(ticketTitle ?? "")}`);
         } catch (error: any) {
+            console.log(error.message);
             Notifications({ message: "Failed to fetch data.", variantType: "error", persist: false });
         }
     }, [callApi]);
@@ -134,8 +141,19 @@ export default function KPI() {
     });
 
     const { data: userTickets = [] } = useQuery({
-        queryKey: ["kpi", "user-tickets"],
-        queryFn: () => fetchUserTickets(selectedID),
+        queryKey: [
+            "kpi",
+            "user-tickets",
+            selectedID,
+            debouncedTicketNoSearch,
+            debouncedTicketTitleSearch
+        ],
+        queryFn: () =>
+            fetchUserTickets(
+                selectedID,
+                debouncedTicketNoSearch,
+                debouncedTicketTitleSearch
+            ),
         enabled: detailTicketOpen === true && !!selectedID,
         refetchOnWindowFocus: true,
         refetchOnMount: true,
@@ -804,10 +822,12 @@ export default function KPI() {
     useEffect(() => {
         const timeout = setTimeout(() => {
             setDebouncedSearch(ticketSearch);
+            setDebouncedTicketNoSearch(ticketNoSearch);
+            setDebouncedTicketTitleSearch(ticketTitleSearch);
         }, 300);
 
         return () => clearTimeout(timeout);
-    }, [ticketSearch]);
+    }, [ticketSearch, ticketNoSearch, ticketTitleSearch]);
 
     useEffect(() => {
         if(detailTicketOpen && userTickets.length > 0) {
@@ -880,6 +900,8 @@ export default function KPI() {
                 onClose={() => setDetailTicketOpen(false)}
                 data={userTickets}
                 activeStatusId={activeStatusId}
+                ticketTitleSearch={(title) => setTicketTitleSearch(title)}
+                ticketNoSearch={(no_ticket) => setTicketNoSearch(no_ticket)}
             />
         </>
     );

@@ -43,9 +43,10 @@ export const CheckTicketHasKpiController = async (req: Request, res: Response) =
 
 export const GetDetailTicketPerUsersController = async (req: Request, res: Response) => {
     const kpiId = Number(req.params.kpiId);
+    const { ticketNo, ticketTitle } = req.query;
     
     try {
-        const result = await Services.GetDetailTicketPerUsersService(kpiId);
+        const result = await Services.GetDetailTicketPerUsersService(kpiId, ticketNo as string, ticketTitle as string);
         return res.status(200).json(result);
     } catch (error: any) {
         return res.status(500).json({

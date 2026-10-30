@@ -142,13 +142,36 @@ export const CheckTicketHasKpiDAO = async (kpiID: number, ticketTitle: string) =
     return data;
 }
 
-export const GetDetailTicketPerUsersDAO = async (kpiID: number) => {
+export const GetDetailTicketPerUsersDAO = async (
+    kpiID: number,
+    ticketNo: string,
+    ticketTitle: string
+) => {
     const data = await prisma.users.findMany({
         select: {
             id: true,
             username: true,
             location: true,
             kpi_detail: {
+                where: {
+                    deleted_at: null,
+                    kpi_id: kpiID,
+
+                    fk_ticket_id: {
+                        is: {
+                            ...(ticketNo && {
+                                ticket_no: {
+                                    contains: ticketNo
+                                }
+                            }),
+                            ...(ticketTitle && {
+                                ticket_title: {
+                                    contains: ticketTitle
+                                }
+                            })
+                        }
+                    }
+                },
                 include: {
                     fk_ticket_id: {
                         select: {
@@ -156,6 +179,7 @@ export const GetDetailTicketPerUsersDAO = async (kpiID: number) => {
                             ticket_title: true,
                             priority: true,
                             report_date: true,
+                            closed_at: true,
                             fk_category_id: {
                                 select: {
                                     name: true
@@ -163,20 +187,12 @@ export const GetDetailTicketPerUsersDAO = async (kpiID: number) => {
                             },
                         }
                     }
-                },
-                where: {
-                    AND: {
-                        deleted_at: null,
-                        kpi_id: kpiID
-                    }
                 }
             }
         },
         where: {
-            AND: {
-                role: "admin",
-                deleted_at: null
-            }
+            role: "admin",
+            deleted_at: null
         },
         orderBy: {
             username: "asc"

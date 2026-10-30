@@ -16,8 +16,8 @@ export const CheckTicketHasKpiServices = async (kpiId: number, ticketTitle: stri
     return data;
 }
 
-export const GetDetailTicketPerUsersService = async (kpiID: number) => {
-    const data = await DAO.GetDetailTicketPerUsersDAO(kpiID);
+export const GetDetailTicketPerUsersService = async (kpiID: number, ticketNo: string, ticketTitle: string) => {
+    const data = await DAO.GetDetailTicketPerUsersDAO(kpiID, ticketNo, ticketTitle);
     return data;
 }
 
