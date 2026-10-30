@@ -23,7 +23,7 @@ export const kpiColumns = (
     onUpdate: (data: any) => void,
     onDelete: (id: number) => void,
     onDetail: (id: number) => void,
-    onDetailTicket: () => void
+    onDetailTicket: (id: number) => void
 ) => [
     columnHelper.display({
         id: "no",
@@ -108,7 +108,7 @@ export const kpiColumns = (
                     <Buttons btnTitle="Edit" func="edit" onClick={() => onUpdate(data)}></Buttons>
                     <Buttons btnTitle="Delete" func="delete" onClick={() => onDelete(kpi.id)}></Buttons>
                     <Buttons btnTitle="Manage Point KPI" func="manage" onClick={() => onDetail(kpi.id)}></Buttons>
-                    <Buttons btnTitle="Detail Ticket" func="detail" onClick={() => onDetailTicket()}></Buttons>
+                    <Buttons btnTitle="Detail Ticket" func="detail" onClick={() => onDetailTicket(kpi.id)}></Buttons>
                 </>
             );
         }

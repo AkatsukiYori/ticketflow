@@ -36,6 +36,8 @@ export default function KPI() {
     const [detailOpen, setDetailOpen] = useState(false);
     const [detailTicketOpen, setDetailTicketOpen] = useState(false);
 
+    const [activeStatusId, setActiveStatusId] = useState<number | null>(null);
+
     const [mode, setMode] = useState<"create" | "edit">("create");
     const [selected, setSelected] = useState<any>(null);
     const [globalFilter, setGlobalFilter] = useState("");
@@ -89,6 +91,14 @@ export default function KPI() {
         }
     }, [callApi]);
 
+    const fetchUserTickets = useCallback(async(kpiId: number) => {
+        try {
+            return await callApi("get", `/kpi/get-user-tickets/${kpiId}`);
+        } catch (error: any) {
+            Notifications({ message: "Failed to fetch data.", variantType: "error", persist: false });
+        }
+    }, [callApi]);
+
     const { data = [], isLoading, refetch, isFetching } = useQuery({
         queryKey: ["kpi"],
         queryFn: fetchKPI,
@@ -121,6 +131,15 @@ export default function KPI() {
         refetchOnWindowFocus: true,
         refetchOnMount: true,
         staleTime: 0
+    });
+
+    const { data: userTickets = [] } = useQuery({
+        queryKey: ["kpi", "user-tickets"],
+        queryFn: () => fetchUserTickets(selectedID),
+        enabled: detailTicketOpen === true && !!selectedID,
+        refetchOnWindowFocus: true,
+        refetchOnMount: true,
+        staleTime: 0 
     });
 
     const handleRegisterMutation = useMutation({
@@ -197,8 +216,9 @@ export default function KPI() {
         setSelectedID(id);
     }
 
-    function handleModalTicketDetail() {
+    function handleModalTicketDetail(id: number) {
         setDetailTicketOpen(true);
+        setSelectedID(id);
     }
 
     function handleRegister(tickets: number[]) {
@@ -789,6 +809,12 @@ export default function KPI() {
         return () => clearTimeout(timeout);
     }, [ticketSearch]);
 
+    useEffect(() => {
+        if(detailTicketOpen && userTickets.length > 0) {
+            setActiveStatusId(userTickets[0].id);
+        }
+    }, [detailTicketOpen, userTickets]);
+
     return (
         <>
             <section className={Styles['main-content']}>
@@ -852,6 +878,8 @@ export default function KPI() {
             <KpiDetailTicket
                 open={detailTicketOpen}
                 onClose={() => setDetailTicketOpen(false)}
+                data={userTickets}
+                activeStatusId={activeStatusId}
             />
         </>
     );

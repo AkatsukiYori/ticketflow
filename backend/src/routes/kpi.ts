@@ -7,6 +7,7 @@ const routerKPI: Router = Router();
 routerKPI.get("/get-all-kpi", Controller.GetAllKpiController);
 routerKPI.get("/check-tickets/:userId", Controller.CheckTicketController);
 routerKPI.get("/check-ticket-has-kpi/:kpiId", Controller.CheckTicketHasKpiController);
+routerKPI.get("/get-user-tickets/:kpiId", Controller.GetDetailTicketPerUsersController);
 
 routerKPI.post("/create", Middleware.CreateKpiMiddleware, Controller.CreateKpiController);
 routerKPI.post("/register-ticket/:kpiId", Controller.RegisterTicketController);

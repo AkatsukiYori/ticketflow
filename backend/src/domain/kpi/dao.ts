@@ -142,6 +142,50 @@ export const CheckTicketHasKpiDAO = async (kpiID: number, ticketTitle: string) =
     return data;
 }
 
+export const GetDetailTicketPerUsersDAO = async (kpiID: number) => {
+    const data = await prisma.users.findMany({
+        select: {
+            id: true,
+            username: true,
+            location: true,
+            kpi_detail: {
+                include: {
+                    fk_ticket_id: {
+                        select: {
+                            ticket_no: true,
+                            ticket_title: true,
+                            priority: true,
+                            report_date: true,
+                            fk_category_id: {
+                                select: {
+                                    name: true
+                                }
+                            },
+                        }
+                    }
+                },
+                where: {
+                    AND: {
+                        deleted_at: null,
+                        kpi_id: kpiID
+                    }
+                }
+            }
+        },
+        where: {
+            AND: {
+                role: "admin",
+                deleted_at: null
+            }
+        },
+        orderBy: {
+            username: "asc"
+        }
+    });
+
+    return data;
+}
+
 export const RegisterTicketDAO = async (tickets: number[], kpi: number, user: number) => {
     await prisma.$transaction(async (tx) => {
         for (const ticketId of tickets) {

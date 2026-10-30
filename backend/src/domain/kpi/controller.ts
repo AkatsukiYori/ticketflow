@@ -41,6 +41,19 @@ export const CheckTicketHasKpiController = async (req: Request, res: Response) =
     }
 }
 
+export const GetDetailTicketPerUsersController = async (req: Request, res: Response) => {
+    const kpiId = Number(req.params.kpiId);
+    
+    try {
+        const result = await Services.GetDetailTicketPerUsersService(kpiId);
+        return res.status(200).json(result);
+    } catch (error: any) {
+        return res.status(500).json({
+            message: "Terjadi Kesalahan : " + error.message
+        });
+    }
+}
+
 export const RegisterTicketController = async (req: Request, res: Response) => {
     const { tickets, userId } = req.body;
     const kpi = Number(req.params.kpiId);
