@@ -157,7 +157,7 @@
     flex-direction: column;
     gap: 8px;
 
-    max-height: 85%;
+    max-height: 70%;
 }
 
 .user-tables input {
