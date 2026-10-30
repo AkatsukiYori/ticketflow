@@ -158,8 +158,9 @@
     gap: 8px;
 }
 
-.user-tables > div:last-child {
+.user-tables > table {
     max-height: 80%;
+    height: 100%;
 }
 
 .user-tables input {
@@ -217,9 +218,5 @@
         gap: 4px;
 
         width: 100%;
-    }
-
-    .user-tables > div:last-child {
-        max-height: 100%;
     }
 }
