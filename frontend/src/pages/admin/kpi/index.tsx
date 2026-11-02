@@ -15,6 +15,7 @@ import KpiDetailModal from "../../../components/modals/kpiDetailModal/kpiDetailM
 import ExcelJS from "exceljs";
 import { saveAs } from "file-saver";
 import KpiDetailTicket from "../../../components/modals/kpiDetailTicket/kpiDetailTicket";
+import { WrapText } from "lucide-react";
 
 type RegisterPayload = {
     tickets: number[];
@@ -27,9 +28,16 @@ type UnregisterPayload = {
     kpiId: number;
 }
 
+type Ticket = {
+    ticket_title: string;
+    report_date: string | Date;
+}
+
 export default function KPI() {
     const { callApi } = useApi();
     const queryClient = useQueryClient();
+
+    const [username, setUsername] = useState("");
 
     const [open, setOpen] = useState(false);
     const [confirmOpen, setConfirmOpen] = useState(false);
@@ -429,7 +437,13 @@ export default function KPI() {
         };
         masterSheet.getRow(1).height = 30;
 
-        const headerRow = masterSheet.getRow(3);
+        const periodeRow = masterSheet.getRow(3);
+        periodeRow.values = [`Periode ${new Date().getFullYear()}`];
+
+        const printByRow = masterSheet.getRow(4);
+        printByRow.values = [`Printed by : ${username.toUpperCase()}`];
+
+        const headerRow = masterSheet.getRow(6);
         headerRow.values = [
             "No",
             "Key Performance Indicators",
@@ -495,7 +509,7 @@ export default function KPI() {
                 const worksheet =  workbook.addWorksheet(getUser.toUpperCase());
     
                 worksheet.columns = [
-                    { key: "no", width: 6 },
+                    { key: "no", width: 30 },
                     { key: "key_performance_indicators", width: 50 },
                     { key: "realisasi_per_tahun", width: 30 },
                     { key: "score", width: 30 },
@@ -668,6 +682,7 @@ export default function KPI() {
     
                 worksheet.getRow(1).height = 30;
     
+                const allDetailTickets: Ticket[] = [];
                 (data ?? []).forEach((kpi: any, index: number) => {
                     const userDetails = (kpi.kpi_detail ?? []).filter(
                         (detail: any) => detail.fk_user_id?.id === user.id
@@ -763,52 +778,204 @@ export default function KPI() {
                             wrapText: true
                         };
                     });
+
+                    const detailTickets: Ticket[] = userDetails
+                        .filter((detail: any) => detail.fk_ticket_id?.report_date)
+                        .map((detail: any) => detail.fk_ticket_id);
+                    allDetailTickets.push(...detailTickets);
                 });
 
                 // START: GRAND TOTAL COUNTER
-                const firstDataRow = 5;
-                const grandTotalRowCounter = worksheet.rowCount + 1;
-                const lastDataRow = grandTotalRowCounter - 1;
+                    const firstDataRow = 5;
+                    const grandTotalRowCounter = worksheet.rowCount + 2;
+                    const lastDataRow = grandTotalRowCounter - 1;
 
-                worksheet.mergeCells(`A${grandTotalRowCounter}:B${grandTotalRowCounter}`);
-                worksheet.getCell(`A${grandTotalRowCounter}`).value = "Total";
-                worksheet.getRow(grandTotalRowCounter).height = 25;
+                    worksheet.mergeCells(`A${grandTotalRowCounter}:B${grandTotalRowCounter}`);
+                    worksheet.getCell(`A${grandTotalRowCounter}`).value = "Total";
+                    worksheet.getRow(grandTotalRowCounter).height = 25;
 
-                let yearlyTotal = 0;
-                for(let rowNumber = firstDataRow; rowNumber <= lastDataRow; rowNumber++) {
-                    yearlyTotal += Number(worksheet.getCell(`C${rowNumber}`).value ?? 0);
-                }
-
-                worksheet.getCell(`C${grandTotalRowCounter}`).value = yearlyTotal
-
-                for(let colNumber = 6; colNumber <= 29; colNumber++) {
-                    let total = 0;
-
+                    let yearlyTotal = 0;
                     for(let rowNumber = firstDataRow; rowNumber <= lastDataRow; rowNumber++) {
-                        total += Number(worksheet.getCell(rowNumber, colNumber).value ?? 0);
+                        yearlyTotal += Number(worksheet.getCell(`C${rowNumber}`).value ?? 0);
                     }
 
-                    worksheet.getCell(grandTotalRowCounter, colNumber).value = total;
-                }
+                    worksheet.getCell(`C${grandTotalRowCounter}`).value = yearlyTotal
 
-                worksheet.getCell(`D${grandTotalRowCounter}`).value = 0;
-                worksheet.getCell(`E${grandTotalRowCounter}`).value = 0;
+                    for(let colNumber = 6; colNumber <= 29; colNumber++) {
+                        let total = 0;
 
-                worksheet.getRow(grandTotalRowCounter).eachCell({ includeEmpty: true }, (cell) => {
-                    cell.font = { bold: true },
-                    cell.alignment = {
-                        vertical: "middle",
-                        horizontal: Number(cell.col) <= 2 ? "left" : "center",
-                        wrapText: true
-                    },
-                    cell.border = {
-                        bottom: { style: "thin" },
-                        left: { style: "thin" },
-                        right: { style: "thin" },
-                        top: { style: "thin" },
+                        for(let rowNumber = firstDataRow; rowNumber <= lastDataRow; rowNumber++) {
+                            total += Number(worksheet.getCell(rowNumber, colNumber).value ?? 0);
+                        }
+
+                        worksheet.getCell(grandTotalRowCounter, colNumber).value = total;
                     }
-                });
+
+                    worksheet.getCell(`D${grandTotalRowCounter}`).value = 0;
+                    worksheet.getCell(`E${grandTotalRowCounter}`).value = 0;
+
+                    worksheet.getRow(grandTotalRowCounter).eachCell({ includeEmpty: true }, (cell) => {
+                        cell.font = { bold: true },
+                        cell.alignment = {
+                            vertical: "middle",
+                            horizontal: Number(cell.col) <= 2 ? "left" : "center",
+                            wrapText: true
+                        },
+                        cell.border = {
+                            bottom: { style: "thin" },
+                            left: { style: "thin" },
+                            right: { style: "thin" },
+                            top: { style: "thin" },
+                        }
+                    });
                 // END: GRAND TOTAL COUNTER
+
+                // START: Detail Ticket
+                const sortedTickets = [...allDetailTickets].sort(
+                    (a, b) =>
+                        new Date(a.report_date).getTime() -
+                        new Date(b.report_date).getTime()
+                );
+
+                // Grouping berdasarkan bulan dan tahun
+                const groupedTickets: Record<string, Ticket[]> = {};
+
+                sortedTickets.forEach((ticket) => {
+                    const date = new Date(ticket.report_date);
+
+                    const monthYear = date.toLocaleDateString("en-US", {
+                        month: "long",
+                        year: "numeric"
+                    });
+
+                    if (!groupedTickets[monthYear]) {
+                        groupedTickets[monthYear] = [];
+                    }
+
+                    groupedTickets[monthYear].push(ticket);
+                });
+
+                // Tentukan posisi setelah Grand Total
+                let detailTicketCounterRow = worksheet.rowCount + 2;
+
+                // Judul Detail Ticket
+                worksheet.getCell(`A${detailTicketCounterRow}`).value =
+                    "Detail Ticket";
+
+                worksheet.getCell(`A${detailTicketCounterRow}`).font = {
+                    bold: true,
+                    size: 12
+                };
+
+                detailTicketCounterRow += 1;
+
+                // Render setiap bulan
+                Object.entries(groupedTickets).forEach(
+                    ([monthYear, tickets]) => {
+
+                        // Header bulan
+                        worksheet.mergeCells(
+                            `A${detailTicketCounterRow}:B${detailTicketCounterRow}`
+                        );
+
+                        const monthCell = worksheet.getCell(
+                            `A${detailTicketCounterRow}`
+                        );
+
+                        monthCell.value = monthYear;
+                        monthCell.font = { bold: true };
+
+                        monthCell.alignment = {
+                            horizontal: "center",
+                            vertical: "middle"
+                        };
+
+                        monthCell.border = {
+                            top: { style: "thin" },
+                            left: { style: "thin" },
+                            bottom: { style: "thin" },
+                            right: { style: "thin" }
+                        };
+
+                        detailTicketCounterRow++;
+
+                        // Header kolom
+                        worksheet.getCell(
+                            `A${detailTicketCounterRow}`
+                        ).value = "Ticket Title";
+
+                        worksheet.getCell(
+                            `B${detailTicketCounterRow}`
+                        ).value = "Report Date";
+
+                        [1, 2].forEach((col) => {
+                            const cell = worksheet.getCell(
+                                detailTicketCounterRow,
+                                col
+                            );
+
+                            cell.alignment = {
+                                horizontal: "center",
+                                vertical: "middle"
+                            };
+
+                            cell.border = {
+                                top: { style: "thin" },
+                                left: { style: "thin" },
+                                bottom: { style: "thin" },
+                                right: { style: "thin" }
+                            };
+
+                            cell.alignment = {
+                                wrapText: true
+                            }
+                        });
+
+                        detailTicketCounterRow++;
+
+                        // Data ticket
+                        tickets.forEach((ticket) => {
+
+                            worksheet.getCell(
+                                `A${detailTicketCounterRow}`
+                            ).value = ticket.ticket_title;
+
+                            worksheet.getCell(
+                                `B${detailTicketCounterRow}`
+                            ).value = new Date(ticket.report_date);
+
+                            worksheet.getCell(
+                                `B${detailTicketCounterRow}`
+                            ).numFmt = "dd mmmm yyyy";
+
+                            [1, 2].forEach((col) => {
+                                const cell = worksheet.getCell(
+                                    detailTicketCounterRow,
+                                    col
+                                );
+
+                                cell.alignment = {
+                                    horizontal: "left",
+                                    vertical: "middle",
+                                    wrapText: true
+                                };
+
+                                cell.border = {
+                                    top: { style: "thin" },
+                                    left: { style: "thin" },
+                                    bottom: { style: "thin" },
+                                    right: { style: "thin" }
+                                };
+                            });
+
+                            detailTicketCounterRow++;
+                        });
+
+                        // Spasi antarbulan
+                        detailTicketCounterRow++;
+                    }
+                );
+                // END: Detail Ticket
             }
             // END: ROW REALIZATION
         });
@@ -834,6 +1001,13 @@ export default function KPI() {
             setActiveStatusId(userTickets[0].id);
         }
     }, [detailTicketOpen, userTickets]);
+
+    useEffect(() => {
+        const storedName = localStorage.getItem("username");
+        if(storedName) {
+            setUsername(storedName);
+        }
+    }, []);
 
     return (
         <>
