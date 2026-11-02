@@ -913,6 +913,8 @@ export default function KPI() {
                                 col
                             );
 
+                            cell.font = { bold: true };
+
                             cell.alignment = {
                                 horizontal: "center",
                                 vertical: "middle"
@@ -924,10 +926,6 @@ export default function KPI() {
                                 bottom: { style: "thin" },
                                 right: { style: "thin" }
                             };
-
-                            cell.alignment = {
-                                wrapText: true
-                            }
                         });
 
                         detailTicketCounterRow++;
@@ -969,7 +967,6 @@ export default function KPI() {
 
                             detailTicketCounterRow++;
                         });
-
                         // Spasi antarbulan
                         detailTicketCounterRow++;
                     }
