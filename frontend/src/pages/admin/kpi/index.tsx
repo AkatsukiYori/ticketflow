@@ -941,7 +941,7 @@ export default function KPI() {
 
                             worksheet.getCell(
                                 `B${detailTicketCounterRow}`
-                            ).value = new Date(ticket.report_date);
+                            ).value = new Date(ticket.closed_at);
 
                             worksheet.getCell(
                                 `B${detailTicketCounterRow}`
