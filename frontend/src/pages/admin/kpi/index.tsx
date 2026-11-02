@@ -15,7 +15,6 @@ import KpiDetailModal from "../../../components/modals/kpiDetailModal/kpiDetailM
 import ExcelJS from "exceljs";
 import { saveAs } from "file-saver";
 import KpiDetailTicket from "../../../components/modals/kpiDetailTicket/kpiDetailTicket";
-import { WrapText } from "lucide-react";
 
 type RegisterPayload = {
     tickets: number[];
