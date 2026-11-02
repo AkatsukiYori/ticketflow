@@ -29,7 +29,7 @@ type UnregisterPayload = {
 
 type Ticket = {
     ticket_title: string;
-    report_date: string | Date;
+    closed_at: string | Date;
 }
 
 export default function KPI() {
@@ -779,7 +779,7 @@ export default function KPI() {
                     });
 
                     const detailTickets: Ticket[] = userDetails
-                        .filter((detail: any) => detail.fk_ticket_id?.report_date)
+                        .filter((detail: any) => detail.fk_ticket_id?.closed_at)
                         .map((detail: any) => detail.fk_ticket_id);
                     allDetailTickets.push(...detailTickets);
                 });
@@ -832,15 +832,15 @@ export default function KPI() {
                 // START: Detail Ticket
                 const sortedTickets = [...allDetailTickets].sort(
                     (a, b) =>
-                        new Date(a.report_date).getTime() -
-                        new Date(b.report_date).getTime()
+                        new Date(a.closed_at).getTime() -
+                        new Date(b.closed_at).getTime()
                 );
 
                 // Grouping berdasarkan bulan dan tahun
                 const groupedTickets: Record<string, Ticket[]> = {};
 
                 sortedTickets.forEach((ticket) => {
-                    const date = new Date(ticket.report_date);
+                    const date = new Date(ticket.closed_at);
 
                     const monthYear = date.toLocaleDateString("en-US", {
                         month: "long",
