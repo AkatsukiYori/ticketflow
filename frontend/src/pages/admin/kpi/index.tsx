@@ -30,6 +30,9 @@ type UnregisterPayload = {
 type Ticket = {
     ticket_title: string;
     closed_at: string | Date;
+    fk_category_id: {
+        name: string
+    };
 }
 
 export default function KPI() {
@@ -108,7 +111,6 @@ export default function KPI() {
         try {
             return await callApi("get", `/kpi/get-user-tickets/${kpiId}?ticketNo=${encodeURIComponent(ticketNo ?? "")}&ticketTitle=${encodeURIComponent(ticketTitle ?? "")}`);
         } catch (error: any) {
-            console.log(error.message);
             Notifications({ message: "Failed to fetch data.", variantType: "error", persist: false });
         }
     }, [callApi]);
@@ -503,16 +505,15 @@ export default function KPI() {
 
         // START: USER SHEET
         (users ?? []).forEach((user: any) => {
-            const getUser = user.username;
-            if(getUser.toLowerCase() !== "ikb") {
-                const worksheet =  workbook.addWorksheet(getUser.toUpperCase());
+            const getUserName = user.username;
+            const getUserRole = user.role;
+            if(getUserRole.toLowerCase() === "admin") {
+                const worksheet =  workbook.addWorksheet(getUserName.toUpperCase());
     
                 worksheet.columns = [
                     { key: "no", width: 30 },
                     { key: "key_performance_indicators", width: 50 },
                     { key: "realisasi_per_tahun", width: 30 },
-                    { key: "score", width: 30 },
-                    { key: "total_score", width: 15 },
 
                     { key: "total_ticket_januari", width: 15 },
                     { key: "realisasi_januari", width: 15 },
@@ -552,91 +553,87 @@ export default function KPI() {
                 ];
     
                 // START: ROW REALIZATION
-                worksheet.mergeCells("A1:AC1");
+                worksheet.mergeCells("A1:AA1");
 
                 worksheet.mergeCells("A3:A4");
                 worksheet.mergeCells("B3:B4");
                 worksheet.mergeCells("C3:C4");
-                worksheet.mergeCells("D3:D4");
-                worksheet.mergeCells("E3:E4");
 
                 worksheet.getCell("A3").value = "No";
                 worksheet.getCell("B3").value = "Key Performance Indicators";
                 worksheet.getCell("C3").value = "Realisasi Per Tahun";
-                worksheet.getCell("D3").value = "Score";
-                worksheet.getCell("E3").value = "Total Score";
 
                 // Column Januari
+                worksheet.mergeCells("D3:E3");
+                worksheet.getCell("D3").value  = "Januari";
+                worksheet.getCell("D4").value  = "Total Ticket";
+                worksheet.getCell("E4").value  = "Realisasi";
+
+                // Column Februari
                 worksheet.mergeCells("F3:G3");
-                worksheet.getCell("F3").value  = "Januari";
+                worksheet.getCell("F3").value  = "Februari";
                 worksheet.getCell("F4").value  = "Total Ticket";
                 worksheet.getCell("G4").value  = "Realisasi";
 
-                // Column Februari
+                // Column Maret
                 worksheet.mergeCells("H3:I3");
-                worksheet.getCell("H3").value  = "Februari";
+                worksheet.getCell("H3").value  = "Maret";
                 worksheet.getCell("H4").value  = "Total Ticket";
                 worksheet.getCell("I4").value  = "Realisasi";
 
-                // Column Maret
+                // Column April
                 worksheet.mergeCells("J3:K3");
-                worksheet.getCell("J3").value  = "Maret";
+                worksheet.getCell("J3").value  = "April";
                 worksheet.getCell("J4").value  = "Total Ticket";
                 worksheet.getCell("K4").value  = "Realisasi";
 
-                // Column April
+                // Column Mei
                 worksheet.mergeCells("L3:M3");
-                worksheet.getCell("L3").value  = "April";
+                worksheet.getCell("L3").value  = "Mei";
                 worksheet.getCell("L4").value  = "Total Ticket";
                 worksheet.getCell("M4").value  = "Realisasi";
 
-                // Column Mei
+                // Column Juni
                 worksheet.mergeCells("N3:O3");
-                worksheet.getCell("N3").value  = "Mei";
+                worksheet.getCell("N3").value  = "Juni";
                 worksheet.getCell("N4").value  = "Total Ticket";
                 worksheet.getCell("O4").value  = "Realisasi";
 
-                // Column Juni
+                // Column Juli
                 worksheet.mergeCells("P3:Q3");
-                worksheet.getCell("P3").value  = "Juni";
+                worksheet.getCell("P3").value  = "Juli";
                 worksheet.getCell("P4").value  = "Total Ticket";
                 worksheet.getCell("Q4").value  = "Realisasi";
 
-                // Column Juli
+                // Column Agustus
                 worksheet.mergeCells("R3:S3");
-                worksheet.getCell("R3").value  = "Juli";
+                worksheet.getCell("R3").value  = "Agustus";
                 worksheet.getCell("R4").value  = "Total Ticket";
                 worksheet.getCell("S4").value  = "Realisasi";
 
-                // Column Agustus
+                // Column September
                 worksheet.mergeCells("T3:U3");
-                worksheet.getCell("T3").value  = "Agustus";
+                worksheet.getCell("T3").value  = "September";
                 worksheet.getCell("T4").value  = "Total Ticket";
                 worksheet.getCell("U4").value  = "Realisasi";
 
-                // Column September
+                // Column Oktober
                 worksheet.mergeCells("V3:W3");
-                worksheet.getCell("V3").value  = "September";
+                worksheet.getCell("V3").value  = "Oktober";
                 worksheet.getCell("V4").value  = "Total Ticket";
                 worksheet.getCell("W4").value  = "Realisasi";
 
-                // Column Oktober
+                // Column November
                 worksheet.mergeCells("X3:Y3");
-                worksheet.getCell("X3").value  = "Oktober";
+                worksheet.getCell("X3").value  = "November";
                 worksheet.getCell("X4").value  = "Total Ticket";
                 worksheet.getCell("Y4").value  = "Realisasi";
 
-                // Column November
+                // Column Desember
                 worksheet.mergeCells("Z3:AA3");
-                worksheet.getCell("Z3").value  = "November";
+                worksheet.getCell("Z3").value  = "Desember";
                 worksheet.getCell("Z4").value  = "Total Ticket";
                 worksheet.getCell("AA4").value  = "Realisasi";
-
-                // Column Desember
-                worksheet.mergeCells("AB3:AC3");
-                worksheet.getCell("AB3").value  = "Desember";
-                worksheet.getCell("AB4").value  = "Total Ticket";
-                worksheet.getCell("AC4").value  = "Realisasi";
 
                 [3, 4].forEach((rowNumber) => {
                     worksheet.getRow(rowNumber).eachCell((cell) => {
@@ -659,7 +656,7 @@ export default function KPI() {
                 worksheet.getRow(4).height = 30;
     
                 const titleCell = worksheet.getCell("A1");
-                titleCell.value = `KPI - ${getUser.toUpperCase()}`;
+                titleCell.value = `KPI - ${getUserName.toUpperCase()}`;
                 titleCell.font = {
                     size: 16,
                     bold: true,
@@ -723,8 +720,6 @@ export default function KPI() {
                     const row = worksheet.addRow({
                         no: index + 1,
                         key_performance_indicators: kpi.name,
-                        score: 0,
-                        total_score: 0,
                         realisasi_per_tahun: realizationPerYear,
 
                         total_ticket_januari: getTotalTickets(1),
@@ -785,48 +780,45 @@ export default function KPI() {
                 });
 
                 // START: GRAND TOTAL COUNTER
-                    const firstDataRow = 5;
-                    const grandTotalRowCounter = worksheet.rowCount + 2;
-                    const lastDataRow = grandTotalRowCounter - 1;
+                const firstDataRow = 5;
+                const grandTotalRowCounter = worksheet.rowCount + 2;
+                const lastDataRow = grandTotalRowCounter - 1;
 
-                    worksheet.mergeCells(`A${grandTotalRowCounter}:B${grandTotalRowCounter}`);
-                    worksheet.getCell(`A${grandTotalRowCounter}`).value = "Total";
-                    worksheet.getRow(grandTotalRowCounter).height = 25;
+                worksheet.mergeCells(`A${grandTotalRowCounter}:B${grandTotalRowCounter}`);
+                worksheet.getCell(`A${grandTotalRowCounter}`).value = "Total";
+                worksheet.getRow(grandTotalRowCounter).height = 25;
 
-                    let yearlyTotal = 0;
+                let yearlyTotal = 0;
+                for(let rowNumber = firstDataRow; rowNumber <= lastDataRow; rowNumber++) {
+                    yearlyTotal += Number(worksheet.getCell(`C${rowNumber}`).value ?? 0);
+                }
+
+                worksheet.getCell(`C${grandTotalRowCounter}`).value = yearlyTotal
+
+                for(let colNumber = 4; colNumber <= 27; colNumber++) {
+                    let total = 0;
+
                     for(let rowNumber = firstDataRow; rowNumber <= lastDataRow; rowNumber++) {
-                        yearlyTotal += Number(worksheet.getCell(`C${rowNumber}`).value ?? 0);
+                        total += Number(worksheet.getCell(rowNumber, colNumber).value ?? 0);
                     }
 
-                    worksheet.getCell(`C${grandTotalRowCounter}`).value = yearlyTotal
+                    worksheet.getCell(grandTotalRowCounter, colNumber).value = total;
+                }
 
-                    for(let colNumber = 6; colNumber <= 29; colNumber++) {
-                        let total = 0;
-
-                        for(let rowNumber = firstDataRow; rowNumber <= lastDataRow; rowNumber++) {
-                            total += Number(worksheet.getCell(rowNumber, colNumber).value ?? 0);
-                        }
-
-                        worksheet.getCell(grandTotalRowCounter, colNumber).value = total;
+                worksheet.getRow(grandTotalRowCounter).eachCell({ includeEmpty: true }, (cell) => {
+                    cell.font = { bold: true },
+                    cell.alignment = {
+                        vertical: "middle",
+                        horizontal: Number(cell.col) <= 2 ? "left" : "center",
+                        wrapText: true
+                    },
+                    cell.border = {
+                        bottom: { style: "thin" },
+                        left: { style: "thin" },
+                        right: { style: "thin" },
+                        top: { style: "thin" },
                     }
-
-                    worksheet.getCell(`D${grandTotalRowCounter}`).value = 0;
-                    worksheet.getCell(`E${grandTotalRowCounter}`).value = 0;
-
-                    worksheet.getRow(grandTotalRowCounter).eachCell({ includeEmpty: true }, (cell) => {
-                        cell.font = { bold: true },
-                        cell.alignment = {
-                            vertical: "middle",
-                            horizontal: Number(cell.col) <= 2 ? "left" : "center",
-                            wrapText: true
-                        },
-                        cell.border = {
-                            bottom: { style: "thin" },
-                            left: { style: "thin" },
-                            right: { style: "thin" },
-                            top: { style: "thin" },
-                        }
-                    });
+                });
                 // END: GRAND TOTAL COUNTER
 
                 // START: Detail Ticket
@@ -874,7 +866,7 @@ export default function KPI() {
 
                         // Header bulan
                         worksheet.mergeCells(
-                            `A${detailTicketCounterRow}:B${detailTicketCounterRow}`
+                            `A${detailTicketCounterRow}:C${detailTicketCounterRow}`
                         );
 
                         const monthCell = worksheet.getCell(
@@ -905,9 +897,13 @@ export default function KPI() {
 
                         worksheet.getCell(
                             `B${detailTicketCounterRow}`
-                        ).value = "Report Date";
+                        ).value = "Realization Date";
 
-                        [1, 2].forEach((col) => {
+                        worksheet.getCell(
+                            `C${detailTicketCounterRow}`
+                        ).value = "Category";
+
+                        [1, 2, 3].forEach((col) => {
                             const cell = worksheet.getCell(
                                 detailTicketCounterRow,
                                 col
@@ -945,7 +941,11 @@ export default function KPI() {
                                 `B${detailTicketCounterRow}`
                             ).numFmt = "dd mmmm yyyy";
 
-                            [1, 2].forEach((col) => {
+                            worksheet.getCell(
+                                `C${detailTicketCounterRow}`
+                            ).value = ticket.fk_category_id?.name;
+
+                            [1, 2, 3].forEach((col) => {
                                 const cell = worksheet.getCell(
                                     detailTicketCounterRow,
                                     col
