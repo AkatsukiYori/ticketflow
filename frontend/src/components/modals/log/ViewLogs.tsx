@@ -63,7 +63,21 @@ export default function LogsModal({ open, ticketId, onClose }: Props) {
                                         <span className={Styles['circle-logs']}></span>
                                         <div className={Styles['time-line-content']}>
                                             <p>
-                                                <span>{value.action_type.charAt(0).toUpperCase() + value.action_type.slice(1).replaceAll("_", " ")}</span> By {value.user_id ? value.fk_user_id?.username : value.closed_by !== null ? value.closed_by : ticketData?.fk_member?.username} {new Date(value.log_date).toLocaleDateString("en-US", {
+                                                <span>
+                                                    {
+                                                        value.action_type.charAt(0).toUpperCase() +
+                                                        value.action_type.slice(1).replaceAll("_", " ")
+                                                    }
+                                                </span>
+                                                &nbsp;By&nbsp;
+                                                {
+                                                    value.user_id ?
+                                                    value.fk_user_id?.username :
+                                                    value.closed_by !== null ?
+                                                    value.closed_by :
+                                                    value?.fk_ticket_id?.fk_member?.username
+                                                } {
+                                                    new Date(value.log_date).toLocaleDateString("en-US", {
                                                     day: "2-digit",
                                                     month: "long",
                                                     year: "numeric",

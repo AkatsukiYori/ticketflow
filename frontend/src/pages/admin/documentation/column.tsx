@@ -1,7 +1,6 @@
 import { createColumnHelper } from "@tanstack/react-table";
 import { Buttons } from "../../../components/buttons/Button";
 import Styles from "../../../components/datatables/datatable.module.css";
-import Zoom from "react-medium-image-zoom";
 import "react-medium-image-zoom/dist/styles.css";
 
 type Documentation = {
@@ -45,32 +44,6 @@ export const columns = (
 
             return (
                 truncateText
-            );
-        }
-    }),
-    columnHelper.accessor((row) => row.documentation_files, {
-        id: "documentation_files",
-        header: "Attachment",
-        size: 150,
-        cell: (info) => {
-            const file = info.getValue();
-            
-            if(!file) {
-                return <span>No File</span>
-            }
-
-            return (
-                <>
-                    <Zoom>
-                        <img
-                            src={`${import.meta.env.VITE_API_URL}/uploads/documentation/${file.filename}`}
-                            alt="Attachment"
-                            width="auto"
-                            height={100}
-                            style={{ objectFit: "contain" }}
-                        />
-                    </Zoom>
-                </>
             );
         }
     }),

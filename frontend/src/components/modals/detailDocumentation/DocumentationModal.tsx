@@ -31,7 +31,7 @@ export default function DetailDocumentationModal({ open, data, onClose } : Props
                         >
                             Attachment
                         </h4>
-                        {data?.images?.filename ?
+                        {data?.documentation_files?.filename ?
                             <>
                                 <Zoom>
                                     <img

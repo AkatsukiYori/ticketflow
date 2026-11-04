@@ -8,7 +8,12 @@ export const GetLogsByTicketDAO = async (ticketID: number) => {
                     fk_ticket_id: {
                         select: {
                             ticket_no: true,
-                            report_date: true
+                            report_date: true,
+                            fk_member: {
+                                select: {
+                                    username: true
+                                }
+                            }
                         }
                     },
                     fk_user_id: {
