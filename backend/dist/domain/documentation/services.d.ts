@@ -1,10 +1,12 @@
 export declare const GetDocumentationByIdServices: (id: number) => Promise<{
-    id: number;
-    created_at: Date;
-    updated_at: Date;
+    documentation_files: {
+        filename: string;
+    } | null;
     title: string;
     description: string | null;
-    category_id: number;
+    fk_category_id: {
+        name: string;
+    };
 } | null>;
 export declare const GetAllDocumentationServices: () => Promise<({
     documentation_files: {

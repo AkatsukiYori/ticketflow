@@ -11,6 +11,20 @@ const GetDocumentationByIdDAO = async (id) => {
     try {
         const data = await prisma_1.default.documentation.findFirst({
             where: { id: id },
+            select: {
+                title: true,
+                description: true,
+                documentation_files: {
+                    select: {
+                        filename: true
+                    }
+                },
+                fk_category_id: {
+                    select: {
+                        name: true
+                    }
+                }
+            },
             orderBy: { created_at: "desc" }
         });
         return data;
