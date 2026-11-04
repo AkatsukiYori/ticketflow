@@ -106,7 +106,6 @@ const CreateTicketController = async (req, res) => {
         res.status(201).json({ message, ticketNo });
     }
     catch (error) {
-        console.log(error);
         // if(file) {
         //     try {
         //         await unlinkFile(`uploads/tickets/${file.filename}`);

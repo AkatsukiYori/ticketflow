@@ -64,7 +64,6 @@ const CreateDocumentationController = async (req, res) => {
         res.status(201).json(result);
     }
     catch (error) {
-        console.log(error);
         // if(file) {
         //     try {
         //         await unlinkFile(`uploads/documentation/${file.filename}`);
@@ -84,7 +83,6 @@ const UpdateDocumentationController = async (req, res) => {
         res.status(201).json(result);
     }
     catch (error) {
-        console.log(error);
         // if(file) {
         //     try {
         //         await unlinkFile(`uploads/documentation/${file.filename}`);
