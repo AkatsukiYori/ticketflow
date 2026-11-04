@@ -139,7 +139,7 @@ model Documentation {
   id                  Int                  @id @default(autoincrement()) @db.UnsignedInt
   category_id         Int                  @db.UnsignedInt
   title               String               @db.VarChar(100)
-  description         String?              @db.VarChar(300)
+  description         String?              @db.Text
   created_at          DateTime             @default(now())
   updated_at          DateTime             @updatedAt
   fk_category_id      Categories           @relation(fields: [category_id], references: [id])

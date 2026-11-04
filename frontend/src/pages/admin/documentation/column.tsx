@@ -18,7 +18,8 @@ const columnHelper = createColumnHelper<Documentation>();
 
 export const columns = (
     onEdit: (data: Documentation) => void,
-    onDelete: (id: number) => void
+    onDelete: (id: number) => void,
+    onDetail: (id: number) => void,
 ) => [
     columnHelper.display({
         id: "no",
@@ -32,7 +33,20 @@ export const columns = (
     }),
     columnHelper.accessor("description", {
         header: "Description",
-        size: 400
+        size: 400,
+        cell: ({ row }) => {
+            const data = row.original;
+            const desc = data.description;
+            const limit = 100;
+
+            const truncateText = desc.length > limit ?
+                `${desc.slice(0, limit)}...` :
+                desc;
+
+            return (
+                truncateText
+            );
+        }
     }),
     columnHelper.accessor((row) => row.documentation_files, {
         id: "documentation_files",
@@ -69,8 +83,9 @@ export const columns = (
 
             return (
                 <div className={Styles['table-actions']}>
-                    <Buttons label="" func="edit" onClick={() => onEdit(data)} btnTitle="Edit Documentation" />
-                    <Buttons label="" func="delete" onClick={() => onDelete(data.id)} btnTitle="Delete Documentation" />
+                    <Buttons label="" func="edit" onClick={() => onEdit(data)} btnTitle="Edit" />
+                    <Buttons label="" func="delete" onClick={() => onDelete(data.id)} btnTitle="Delete" />
+                    <Buttons label="" func="detail" onClick={() => onDetail(data.id)} btnTitle="Detail" />
                 </div>
             );
         }
