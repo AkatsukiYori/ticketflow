@@ -897,7 +897,7 @@ export default function KPI() {
 
                         worksheet.getCell(
                             `B${detailTicketCounterRow}`
-                        ).value = "Realization Date";
+                        ).value = "Closed Date";
 
                         worksheet.getCell(
                             `C${detailTicketCounterRow}`
