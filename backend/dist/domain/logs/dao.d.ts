@@ -2,6 +2,9 @@ export declare const GetLogsByTicketDAO: (ticketID: number) => Promise<({
     fk_ticket_id: {
         ticket_no: string;
         report_date: Date;
+        fk_member: {
+            username: string;
+        } | null;
     };
     fk_user_id: {
         username: string;
