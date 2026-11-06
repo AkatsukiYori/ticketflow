@@ -9,6 +9,7 @@ import { FileUpload } from "../../components/FileUpload";
 import { useQuery } from "@tanstack/react-query";
 import { registerSW } from "../../services/serviceWorker";
 import { subscribePush } from "../../services/pushNotification";
+import { Info } from "lucide-react";
 
 export default function NewTicket() {
     const { callApi } = useApi();
@@ -84,6 +85,7 @@ export default function NewTicket() {
     const [form, setForm] = useState(initialForm);
     const selectedCategoryName = category.find((c: any) => c.id == form.category_id)?.name.toLowerCase();
     const isIKB = selectedCategoryName === "ikb";
+    const isIKBIT = selectedCategoryName === "ikb it";
 
     async function handleSubmit(e: React.FormEvent) {
         e.preventDefault();
@@ -292,6 +294,24 @@ export default function NewTicket() {
                             {fieldError.category_id && (
                                 <span style={{ color: "red", fontSize: "12px", marginTop: "-4px" }}>{fieldError.category_id}</span>
                             )}
+                            <div
+                                style={{
+                                    display: "flex",
+                                    alignItems: "center",
+                                    gap: 4
+                                }}
+                            >
+                                {isIKBIT && (
+                                    <>
+                                        <Info style={{ color: "#1B499D" }} size={17} /><span style={{ fontSize: "12px", color: "#1B499D"}}>IKB IT : Permasalahan ditangani langsung oleh tim IT internal.</span>
+                                    </>
+                                )}
+                                {isIKB && (
+                                    <>
+                                        <Info style={{ color: "#1B499D" }} size={17} /><span style={{ fontSize: "12px", color: "#1B499D"}}>IKB : Permasalahan ditangani langsung oleh pihak IKB.</span>
+                                    </>
+                                )}
+                            </div>
                         </div>
                         {isIKB && (
                             <>
