@@ -70,16 +70,12 @@ const GetAllTicketDAO = async (filter) => {
             OR: [
                 {
                     fk_category_id: {
-                        name: {
-                            contains: "IKB"
-                        }
+                        name: "IKB"
                     }
                 },
                 {
                     fk_category_id: {
-                        name: {
-                            contains: "ikb"
-                        }
+                        name: "ikb"
                     },
                 }
             ]
