@@ -30,6 +30,7 @@ type UnregisterPayload = {
 type Ticket = {
     ticket_title: string;
     closed_at: string | Date;
+    report_date: string | Date;
     fk_category_id: {
         name: string
     };
@@ -866,7 +867,7 @@ export default function KPI() {
 
                         // Header bulan
                         worksheet.mergeCells(
-                            `A${detailTicketCounterRow}:C${detailTicketCounterRow}`
+                            `A${detailTicketCounterRow}:D${detailTicketCounterRow}`
                         );
 
                         const monthCell = worksheet.getCell(
@@ -897,13 +898,17 @@ export default function KPI() {
 
                         worksheet.getCell(
                             `B${detailTicketCounterRow}`
-                        ).value = "Closed Date";
+                        ).value = "Report Date";
 
                         worksheet.getCell(
                             `C${detailTicketCounterRow}`
+                        ).value = "Closed Date";
+
+                        worksheet.getCell(
+                            `D${detailTicketCounterRow}`
                         ).value = "Category";
 
-                        [1, 2, 3].forEach((col) => {
+                        [1, 2, 3, 4].forEach((col) => {
                             const cell = worksheet.getCell(
                                 detailTicketCounterRow,
                                 col
@@ -935,7 +940,7 @@ export default function KPI() {
 
                             worksheet.getCell(
                                 `B${detailTicketCounterRow}`
-                            ).value = new Date(ticket.closed_at);
+                            ).value = new Date(ticket.report_date);
 
                             worksheet.getCell(
                                 `B${detailTicketCounterRow}`
@@ -943,9 +948,17 @@ export default function KPI() {
 
                             worksheet.getCell(
                                 `C${detailTicketCounterRow}`
+                            ).value = new Date(ticket.closed_at);
+
+                            worksheet.getCell(
+                                `C${detailTicketCounterRow}`
+                            ).numFmt = "dd mmmm yyyy";
+
+                            worksheet.getCell(
+                                `D${detailTicketCounterRow}`
                             ).value = ticket.fk_category_id?.name;
 
-                            [1, 2, 3].forEach((col) => {
+                            [1, 2, 3, 4].forEach((col) => {
                                 const cell = worksheet.getCell(
                                     detailTicketCounterRow,
                                     col
