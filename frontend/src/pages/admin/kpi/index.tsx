@@ -36,6 +36,12 @@ type Ticket = {
     };
 }
 
+type DataChangePayload = {
+    kpi_id: number;
+    tickets: number[];
+    userId: number;
+}
+
 export default function KPI() {
     const { callApi } = useApi();
     const queryClient = useQueryClient();
@@ -214,6 +220,35 @@ export default function KPI() {
         }
     });
 
+    const handleDataChangeKPI = useMutation({
+        mutationFn: async ({
+            kpi_id,
+            tickets,
+            userId
+        }: DataChangePayload) => {
+            const unregister = await callApi("put", `/kpi/unregister-ticket/${kpi_id}`, {tickets});
+            const register = await callApi("post", `/kpi/register-ticket/${kpi_id}`, {tickets, userId});
+            
+            return {
+                unregister,
+                register
+            };
+        },
+        onSuccess: (_res) => {
+            Notifications({ message: "Ticket successful changed.", variantType: "success", persist: false });
+            queryClient.invalidateQueries({
+                queryKey: ['kpi']
+            });
+
+            queryClient.invalidateQueries({
+                queryKey: ["ticket"]
+            });
+        },
+        onError: (_error: any) => {
+            Notifications({ message: "Something went wrong.", variantType: "error", persist: false });
+        }
+    });
+
     const { data: users } = useQuery({
         queryKey: ["users"],
         queryFn: fetchUsers,
@@ -270,6 +305,12 @@ export default function KPI() {
 
     function handleTicketSearch(ticketTitle: string) {
         setTicketSearch(ticketTitle);
+    }
+
+    function handleChangeKPI(dataChange: DataChangePayload) {
+        if(!dataChange) return;
+
+        handleDataChangeKPI.mutate(dataChange);
     }
 
     const getColumns = useMemo(() => kpiColumns(handleModalUpdate, handleModalDelete, handleModalDetail, handleModalTicketDetail), [handleModalUpdate, handleModalDelete, handleModalDetail, handleModalTicketDetail]);
@@ -1082,9 +1123,11 @@ export default function KPI() {
                 open={detailTicketOpen}
                 onClose={() => setDetailTicketOpen(false)}
                 data={userTickets}
+                dataKPI={data}
                 activeStatusId={activeStatusId}
                 ticketTitleSearch={(title) => setTicketTitleSearch(title)}
                 ticketNoSearch={(no_ticket) => setTicketNoSearch(no_ticket)}
+                getChangeTicketInfo={handleChangeKPI}
             />
         </>
     );

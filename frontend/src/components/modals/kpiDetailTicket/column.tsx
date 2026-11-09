@@ -1,6 +1,9 @@
 import { createColumnHelper } from "@tanstack/react-table";
+import { Buttons } from "../../buttons/Button";
 
 type detailTicketUser = {
+    user_id: number;
+    ticket_id: number;
     fk_ticket_id: {
         ticket_no: string;
         ticket_title: string;
@@ -15,7 +18,12 @@ type detailTicketUser = {
 
 const columnHelper = createColumnHelper<detailTicketUser>();
 
-export const DetailTicketPerUserColumn = () => [
+export const DetailTicketPerUserColumn = (
+    onChangeKpi: (
+        ticket_id: number[],
+        user_id: number
+    ) => void
+) => [
     columnHelper.accessor("fk_ticket_id.ticket_no", {
         header: "Ticket No",
         size: 15
@@ -67,6 +75,22 @@ export const DetailTicketPerUserColumn = () => [
                 year: "numeric",
                 timeZone: "Asia/Jakarta"
             });
+        }
+    }),
+    columnHelper.display({
+        id: "action",
+        header: "Action",
+        cell: ({ row }) => {
+            const data = row.original;
+
+            return (
+                <Buttons
+                    btnTitle="Change KPI"
+                    label="Change KPI"
+                    func="change"
+                    onClick={() => onChangeKpi([data.ticket_id], data.user_id)}
+                />
+            )
         }
     })
 ];

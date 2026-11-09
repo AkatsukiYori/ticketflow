@@ -2,7 +2,6 @@ import { Prisma } from "@prisma/client";
 import * as CategoriesDTO from "../../dtos/categories/categories_dto";
 import prisma from "../../prisma";
 
-
 export const GetAllCategoriesDAO = async () => {
     try {
         const data = await prisma.categories.findMany({

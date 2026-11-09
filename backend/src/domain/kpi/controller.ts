@@ -72,7 +72,7 @@ export const RegisterTicketController = async (req: Request, res: Response) => {
 export const UnregisterTicketController = async (req: Request, res: Response) => {
     const { tickets } = req.body;
     const kpi = Number(req.params.kpi_id);
-    
+
     try {
         const result = await Services.UnregisterTicketServices(tickets, kpi);
         return res.status(201).json(result);
