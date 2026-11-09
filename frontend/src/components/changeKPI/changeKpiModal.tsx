@@ -24,6 +24,9 @@ export default function ChangeKpiModal({ open, onClose, dataKPI, onClick } : Pro
                     <Buttons label="X" func="header-close" btnTitle="Close" onClick={onClose} />
                 </div>
                 <div className={Styles['modal-body']}>
+                    <div>
+                        <h3>Select the target KPI for the tickets you want to transfer.</h3>
+                    </div>
                     <div className={Styles['card-lists']}>
                         {dataKPI.map((item: any) => (
                             <div
