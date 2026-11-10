@@ -578,13 +578,9 @@ const ReOpenTicketDAO = async (ticketNo) => {
     try {
         await prisma_1.default.$transaction(async (tx) => {
             const ticket = await tx.tickets.findFirst({
-                includes: {
+                include: {
                     kpi_detail: {
-                        where: {
-                            NOT: {
-                                deleted_at: null
-                            }
-                        },
+                        where: { deleted_at: null },
                         select: {
                             id: true
                         }
@@ -594,7 +590,7 @@ const ReOpenTicketDAO = async (ticketNo) => {
             });
             if (ticket) {
                 if (ticket.kpi_detail !== null) {
-                    throw new Error("Ticket cannot be opened. It has been assign to KPI Point by Admin.");
+                    return "Ticket cannot be opened. It has been assign to KPI Point by Admin.";
                 }
                 await tx.rating.deleteMany({
                     where: { ticket_id: ticket.id }
