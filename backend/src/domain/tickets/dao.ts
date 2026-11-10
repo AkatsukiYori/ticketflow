@@ -3,7 +3,6 @@ import prisma from "../../prisma";
 import * as TicketDTO from "../../dtos/tickets/tickets_dto";
 import fs from "fs/promises";
 import { notifyNewTicket } from "../../services/ticketNotification.service";
-import { includes } from "zod";
 
 function MakeDate() {
     return new Date();
@@ -616,13 +615,9 @@ export const ReOpenTicketDAO = async (ticketNo: string) => {
     try {
         await prisma.$transaction(async (tx: any) => {
             const ticket = await tx.tickets.findFirst({
-                includes: {
+                include: {
                     kpi_detail: {
-                        where: {
-                            NOT: {
-                                deleted_at: null
-                            }
-                        },
+                        where: { deleted_at: null },
                         select: {
                             id: true
                         }
@@ -632,7 +627,7 @@ export const ReOpenTicketDAO = async (ticketNo: string) => {
             });
             if(ticket) {
                 if(ticket.kpi_detail !== null) {
-                    throw new Error("Ticket cannot be opened. It has been assign to KPI Point by Admin.");
+                    return "Ticket cannot be opened. It has been assign to KPI Point by Admin.";
                 }
 
                 await tx.rating.deleteMany({

@@ -115,6 +115,7 @@ export const columns = (
         size: 60,
         cell: ({ row }) => {
             const data = row.original;
+
             return (
                 data.assign_to ? 
                 <div className="table-actions">
