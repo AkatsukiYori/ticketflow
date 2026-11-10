@@ -288,7 +288,7 @@ export declare const TicketFeedbackServices: (ticketNo: string, reason: string, 
 export declare const ClosedTicketServices: (ticketNo: string) => Promise<{
     message: string;
 }>;
-export declare const ReOpenTicketServices: (ticketNo: string) => Promise<{
+export declare const ReOpenTicketServices: (ticketNo: string, userId: number) => Promise<{
     message: string;
 }>;
 export declare const RatingServices: (data: any) => Promise<{

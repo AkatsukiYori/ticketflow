@@ -170,9 +170,9 @@ const ClosedTicketServices = async (ticketNo) => {
     }
 };
 exports.ClosedTicketServices = ClosedTicketServices;
-const ReOpenTicketServices = async (ticketNo) => {
+const ReOpenTicketServices = async (ticketNo, userId) => {
     try {
-        await TicketDAO.ReOpenTicketDAO(ticketNo);
+        await TicketDAO.ReOpenTicketDAO(ticketNo, userId);
         return ({ message: "Tiket berhasil dibuka." });
     }
     catch (error) {

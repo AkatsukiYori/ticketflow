@@ -275,7 +275,7 @@ export declare const AssignTicketDAO: (ticketNo: string, userId: number, priorit
 export declare const RejectTicketDAO: (ticketNo: string, reason: string) => Promise<void>;
 export declare const TicketFeedbackDAO: (ticketNo: string, reason: string, role: string, make_doc?: boolean, userId?: number) => Promise<void>;
 export declare const ClosedTicketDAO: (ticketNo: string) => Promise<void>;
-export declare const ReOpenTicketDAO: (ticketNo: string) => Promise<void>;
+export declare const ReOpenTicketDAO: (ticketNo: string, userId: number) => Promise<void>;
 export declare const RatingDAO: (data: any) => Promise<void>;
 export declare const UpdateStatusPointDAO: (id: number, statusPoint: string) => Promise<void>;
 export declare const AssignProgrammerDAO: (ticketNo: string, userId: number, programmer: string, estimate: string) => Promise<void>;
