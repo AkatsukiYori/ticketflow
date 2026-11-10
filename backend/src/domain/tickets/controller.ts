@@ -157,8 +157,9 @@ export const ClosedTicketController = async (req: any, res: Response) => {
 
 export const ReOpenTicketController = async (req: any, res: Response) => {
     try {
+        const { userId } = req.body;
         const ticket_no = req.params.ticket_no;
-        const result = await TicketServices.ReOpenTicketServices(ticket_no);
+        const result = await TicketServices.ReOpenTicketServices(ticket_no, userId);
 
         res.status(201).json(result);
     } catch (error: any) {

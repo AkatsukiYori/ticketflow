@@ -125,7 +125,9 @@ export default function Ticket() {
 
     const handleSubmitMutation = useMutation({
         mutationFn: async () => {
-            return await callApi("put", `/tickets/re-open/${ticketNo}`);
+            return await callApi("put", `/tickets/re-open/${ticketNo}`, {
+                userId
+            });
         },
         onSuccess: (_res) => {
             Notifications({ message: "Re-open ticket successfully.", variantType: "success", persist: false });

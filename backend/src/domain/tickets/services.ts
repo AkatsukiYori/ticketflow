@@ -134,9 +134,9 @@ export const ClosedTicketServices = async (ticketNo: string) => {
     }
 }
 
-export const ReOpenTicketServices = async (ticketNo: string) => {
+export const ReOpenTicketServices = async (ticketNo: string, userId: number) => {
     try {
-        await TicketDAO.ReOpenTicketDAO(ticketNo);
+        await TicketDAO.ReOpenTicketDAO(ticketNo, userId);
         return ({ message: "Tiket berhasil dibuka." });
     } catch (error: any) {
         throw new Error(error.message);

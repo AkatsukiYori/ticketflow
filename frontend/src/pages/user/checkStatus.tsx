@@ -107,7 +107,9 @@ export default function CheckTicketStatus() {
 
     const handleOpenTicketMutation = useMutation({
         mutationFn: async () => {
-            return await callApi("put", `/tickets/re-open/${ticketNo}`);
+            return await callApi("put", `/tickets/re-open/${ticketNo}`, {
+                userId: null
+            });
         },
         onSuccess: (res) => {
             Notifications({ message: res.message, variantType: "success", persist: false });

@@ -611,7 +611,7 @@ export const ClosedTicketDAO = async (ticketNo: string) => {
     }
 }
 
-export const ReOpenTicketDAO = async (ticketNo: string) => {
+export const ReOpenTicketDAO = async (ticketNo: string, userId: number) => {
     try {
         await prisma.$transaction(async (tx: any) => {
             const ticket = await tx.tickets.findFirst({
@@ -648,7 +648,7 @@ export const ReOpenTicketDAO = async (ticketNo: string) => {
                 await tx.log.create({
                     data: {
                         ticket_id: ticket.id,
-                        user_id: null,
+                        user_id: userId,
                         status: "reopen",
                         action_type: "open_ticket",
                         log_date: MakeDate(),
