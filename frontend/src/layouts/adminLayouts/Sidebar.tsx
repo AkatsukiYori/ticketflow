@@ -27,9 +27,9 @@ export default function Sidebar({ isSidebarOpen, closeSidebar, user } : Props) {
             { icon: Blocks, label: 'Category', to: '/admin/category' },
             { icon: Users2, label: 'Users', to: '/admin/users' },
             { icon: FileExclamationPointIcon, label: 'Documentation', to: '/admin/documentation' },
+            { icon: CircleGaugeIcon, label: 'KPI', to: '/admin/kpi' },
             { icon: ChartArea, label: 'Report & Statistic', to: '/admin/report' },
             { icon: Logs, label: 'Logs', to: '/admin/logs' },
-            { icon: CircleGaugeIcon, label: 'KPI', to: '/admin/kpi' },
         ],
         ga: [
             { icon: LayoutDashboardIcon, label: 'Dashboard', to: '/admin/dashboard' },
